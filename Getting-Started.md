@@ -505,3 +505,55 @@ Connect method or ~= operator will append new handler to list of existing handle
 `window.showMessageBox()` method shows message box with specified title and text.
 
 TODO: screenshot
+
+As a handler, instead of delegate you can use instance of class implementing interface used to define signal.
+
+For OnClick it should be OnClickHandler:
+
+    // define sample class which implements OnClickHandler interface
+    class MyOnClickHandler : OnClickHandler {
+        // override OnClickHandler.onClick
+        override bool onClick(Widget source) {
+            // show content of editor
+            window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
+            return true;
+        }
+    }
+    // create instance of click handler class
+    auto clickHandler = new MyOnClickHandler();
+    // assign Ok button onClick handler: 
+    btn1.onClickListener = clickHandler; // replace existing handlers with new one
+
+Method will be found authomatically.
+
+Assignment operator replaces already assigned handlers, if any.
+
+To append new handler to existing ones, use connect method (similar to Qt):
+
+    btn1.onClickListener.connect(clickHandler); // add one more handler
+
+To remove handler from signal, you can use remove method:
+
+    btn1.onClickListener.disconnect(clickHandler); // remove handler
+
+As well, as an event handler delegate you can use method of any class, if it has proper type of argument list and result value.
+
+    // define some class with method having same arguments and result type as our signal
+    class MyOnClickHandler2 {
+        // method with proper signature, name may be arbitrary
+        bool onCancelButtonClick(Widget source) {
+            // close window
+            window.close();
+            return true;
+        }
+    }
+    // create instance of click handler class
+    auto cancelClickHandler = new MyOnClickHandler2();
+    // assign Cancel button onClick handler (replacing existing handlers, if any)
+    btn2.onClickListener = &cancelClickHandler.onCancelButtonClick;
+    // append handler using connect method
+    //btn2.onClickListener.connect(&cancelClickHandler.onCancelButtonClick);
+    // remove handler using disconnect method
+    //btn2.onClickListener.disconnect(&cancelClickHandler.onCancelButtonClick);
+
+
