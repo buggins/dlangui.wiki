@@ -23,7 +23,7 @@ Some screenshots: http://buggins.github.io/dlangui/screenshots.html
 
 ## Tutorials
 
-[Getting Started]([Getting-Started])
+[Getting Started](Getting-Started)
 
 
 Widgets
