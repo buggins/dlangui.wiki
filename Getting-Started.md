@@ -134,11 +134,15 @@ You will see window with single button stretched to window size.
 
 ## Explanation
 
-`import dlangui;` -- imports most useful of DlangUI library modules
+`import dlangui;` imports most useful of DlangUI library modules
 
-`mixin APP_ENTRY_POINT;` -- this line should appear once in your application. It adds main() function definition which initializes DlangUI components, and then calls `UIAppMain` function.
+`mixin APP_ENTRY_POINT;` this line should appear once in your application. It adds main() function definition which initializes DlangUI components, and then calls `UIAppMain` function.
 
-`extern (C) int UIAppMain(string[] args) ` is main function for your application. On UIAppMain you already have DlangUI components initialized. Usually you need to create window, put some widget layout to it, show window and then enter event loop.
+`extern (C) int UIAppMain(string[] args) ` is main function for your application. On UIAppMain you already have DlangUI components initialized. Usually you need to create window, put some widget layout to it, show window and then enter event loop. Array args contains application command line parameters.
+
+UIAppMain contents:
+
+`Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);`
 
 ## Source code on GitHub
 
