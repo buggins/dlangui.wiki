@@ -132,17 +132,87 @@ You will see window with single button stretched to window size.
 
 ![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/screenshot-helloworld.png)
 
-## Explanation
+## Explanations
 
 `import dlangui;` imports most useful of DlangUI library modules
 
 `mixin APP_ENTRY_POINT;` this line should appear once in your application. It adds main() function definition which initializes DlangUI components, and then calls `UIAppMain` function.
 
-`extern (C) int UIAppMain(string[] args) ` is main function for your application. On UIAppMain you already have DlangUI components initialized. Usually you need to create window, put some widget layout to it, show window and then enter event loop. Array args contains application command line parameters.
+### UIAppMain function
+
+`extern (C) int UIAppMain(string[] args) ` is main function for your application. On UIAppMain you already have DlangUI components initialized. Usually you need to create window, put some widget layout to it, show window and then enter event loop. Array args contains application command line parameters. Return value will be used as application result.
 
 UIAppMain contents:
 
 `Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);`
+
+This line creates OS window to show GUI inside. `Platform.instance` is singleton instance of Platform - abstraction layer to hide OS dependent code.
+
+Most important methods of Platform object are `createWindow` and `enterMessageLoop`.
+
+    Window createWindow(
+        dstring windowCaption, // window caption
+        Window parent,         // parent window, pass null for main (first) window.
+        uint flags = WindowFlag.Resizable, // various flags - bit fields from WindowFlag enum values
+        uint width = 0,        // initial window width
+        uint height = 0        // initial window height
+    );
+
+Available window flags:
+
+    /// window creation flags
+    enum WindowFlag : uint {
+        /// window can be resized
+        Resizable = 1,
+        /// window should be shown in fullscreen mode
+        Fullscreen = 2,
+        /// modal window - grabs input focus
+        Modal = 4,
+    }
+
+If `WindowFlag.Resizable` is not specified, window size will be calculated automatically based on window content widget size.
+
+Line started with `window.mainWidget =` assigns content widget for window. You must set content widget before showing the window. Details will be described below.
+
+`window.show();` shows the window
+
+`return Platform.instance.enterMessageLoop();` runs message loop (will be returned once window is closed).
+
+Most important part in our application is following line.
+
+        window.mainWidget = (new Button()).text("Hello, world!"d).margins(Rect(20,20,20,20));
+
+We need to set `window.mainWidget` property to some widget we want to display inside of window.
+
+Widgets are DlangUI classes inherited from dlangui.widgets.widget.Widget which can be show on screen. Some widgets can contain nested widgets. Widgets with main purpose to arrange its children are called Layouts.
+
+There is a set of controls widgets available in DlangUI, most frequently used are:
+* Button
+* ImageButton
+* TextImageButton
+* RadioButton
+* CheckBox
+
+In this example we are creating Button widget. We are doing in in single line using chained method calls.
+
+But instead it can be written in following way:
+
+    // create button
+    auto btn = new Button();
+    // change some properties
+    btn.text = "Hello, world!"d;
+    btn.margins = Rect(20,20,20,20);
+    // use created widget as window content widget
+    window.mainWidget = btn;
+
+Widget class documentation can be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/widget.html) 
+
+Property `text` usually corresponds to text shown on widget. For button, it's button label.
+
+Property `margin` is distance from this widget to other widgets or parent widget bounds. Widget background will be shown using specified margins.
+
+Property `padding` is distance from widget background to its contents. Margins and paddings are similar to ones in CSS.
+
 
 ## Source code on GitHub
 
