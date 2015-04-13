@@ -21,6 +21,10 @@ Some screenshots: http://buggins.github.io/dlangui/screenshots.html
 * Actually it's a port (with major refactoring) of GUI library for cross platform OpenGL based implementation of Cool Reader app project from C++.
 * Non thread safe - all UI operations should be preformed in single thread
 
+## Tutorials
+
+[Getting-Started]
+
 
 Widgets
 -------
@@ -274,4 +278,3 @@ How to build and run using DUB:
 	git clone git@github.com:buggins/dlangide.git
 	cd dlang ide
 	dub run
-
