@@ -381,6 +381,7 @@ Pass string with DML to parseML function to create layout according to your defi
 
 To create layout similar to one in latest example, use following code:
 
+    // create layout from DML
     auto layout = parseML(q{
         TableLayout {
             colCount: 2
@@ -400,10 +401,12 @@ To create layout similar to one in latest example, use following code:
         }
     });
 
-    // create some widget to show in window
+    // set window content widget
     window.mainWidget = layout;
 
 TODO: screenshot
+
+
 
 More layouts documentation may be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/layouts.html)
 
