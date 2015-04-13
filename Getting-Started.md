@@ -208,19 +208,53 @@ But instead it can be written in following way:
 
 Property `text` usually corresponds to text shown on widget. For button, it's button label.
 
-Property `margin` is distance from this widget to other widgets or parent widget bounds. Widget background will be shown using specified margins. Rect struct specifies values for left, top, right, bottom sides.
+Property `margin` is distance from this widget to other widgets or parent widget bounds. Widget background will be shown using specified margins. Rect struct specifies values for left, top, right, bottom sides. If single value is set to `margins` or `padding` property, this value is used for all sides.
 
 Property `padding` is distance from widget background to its contents. Margins and paddings are similar to ones in CSS.
 
+Other useful properties: `textColor`, `fontSize`, `alignment`, `backgroundColor`.
+
 Widget class documentation can be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/widget.html) 
 
-Other useful properties: `textColor`, `fontSize`, `alignment`, `backgroundColor`.
+Controls classes documentation can be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/controls.html).
 
 ## Layouts
 
-To show several widgets in window, you have to use layouts to arrange them.
+To show several widgets in window, you have to use group widgets, e.g. layouts to arrange them.
+
+DlangUI apps usually don't use fixed layouts with manually pixel-precision placed elements. To support different DPIs and scalability, Layouts are being used.
 
 Layouts in DlangUI are similar to layouts in [Android](http://developer.android.com/guide/topics/ui/declaring-layout.html) or [Qt](http://doc.qt.io/qt-5/layout.html)
+
+Commonly used layouts:
+
+* VerticalLayout - arranges children horizontally
+* HorizontalLayout - arranges children vertically
+* TableLayout - arranges children in several columns
+
+E.g. we need Create layout as any other widget:
+
+    auto vlayout = new VerticalLayout();
+
+Then you can add children to it:
+
+    vlayout.addChild(new TextWidget(null, "First text item"d));
+    vlayout.addChild(new TextWidget(null, "Second text item"d));
+    vlayout.addChild(new TextWidget(null, "Third text item"d));
+
+Then you can use created layout as window content:
+
+    window.mainWidget = vlayout;
+
+To show how padding, margins and background colors properties work, let's set them for our layout.
+
+    vlayout.margins = 20; // distance from window frame to vlayout background
+    vlayout.padding = 10; // distance from vlayout background bound to child widgets
+    vlayout.backgroundColor = 0xFFFFC0; // yellow background color 0xAARRGGBB
+
+
+
+More layouts documentation may be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/layouts.html)
 
 ## Source code on GitHub
 
