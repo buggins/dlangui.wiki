@@ -504,7 +504,11 @@ Connect method or ~= operator will append new handler to list of existing handle
 
 `window.showMessageBox()` method shows message box with specified title and text.
 
-TODO: screenshot
+Build and run code. After Ok button press, you will see following:
+
+![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot7.png)
+
+Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl7)
 
 As a handler, instead of delegate you can use instance of class implementing interface used to define signal.
 
@@ -556,4 +560,4 @@ As well, as an event handler delegate you can use method of any class, if it has
     // remove handler using disconnect method
     //btn2.onClickListener.disconnect(&cancelClickHandler.onCancelButtonClick);
 
-
+Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl8)
