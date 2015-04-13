@@ -303,8 +303,107 @@ Screenshot:
 
 TODO - screenshot
 
+Layouts may be nested - you can add layout as a child to another layout.
+
+E.g., let's add several RadioButtons arranged using HorizontalLayout as child of VerticalLayout
+
+    auto vlayout = new VerticalLayout();
+    vlayout.margins = 20; // distance from window frame to vlayout background
+    vlayout.padding = 10; // distance from vlayout background bound to child widgets
+    vlayout.backgroundColor = 0xFFFFC0; // yellow background color
+
+    // put some widgets into background
+    vlayout.addChild(new TextWidget(null, "First text item"d));
+    vlayout.addChild(new TextWidget(null, "Second text item"d));
+    vlayout.addChild(new TextWidget(null, "Third text item"d));
+
+    // HorizontalLayout inside of VerticalLayout
+
+    auto hlayout1 = new HorizontalLayout();
+    hlayout1.backgroundColor = 0xE0FFFF; // different background for horizontal layout
+
+    // put some widgets into background
+    hlayout1.addChild(new RadioButton(null, "RadioButton1"d));
+    hlayout1.addChild(new RadioButton(null, "RadioButton2"d));
+    hlayout1.addChild(new RadioButton(null, "RadioButton3"d));
+    hlayout1.addChild(new RadioButton(null, "RadioButton4"d));
+
+    vlayout.addChild(hlayout1);
+
+    // create some widget to show in window
+    window.mainWidget = vlayout;
 
 
+TODO: screenshot
+
+
+TableLayout is useful if you want to arrange items as a table with several columns and rows.
+
+Create TableLayout, set colCount property to 2 for arranging items into a table with two columns.
+
+New widget type here: ComboBox.
+
+To show nested layouts, add HorizontalLayout with two buttons as last item of TableLayout.
+
+    auto tlayout = new TableLayout();
+    tlayout.colCount = 2;
+    tlayout.margins = 20; // distance from window frame to vlayout background
+    tlayout.padding = 10; // distance from vlayout background bound to child widgets
+    tlayout.backgroundColor = 0xFFFFE0; // yellow background color
+
+    tlayout.addChild(new TextWidget(null, "Label 1"d));
+    tlayout.addChild(new EditLine(null, "Some text for parameter 1"d));
+    tlayout.addChild(new TextWidget(null, "Label 2"d));
+    tlayout.addChild(new EditLine(null, "Some text for parameter 2"d));
+    tlayout.addChild(new TextWidget(null, "Label 3"d));
+    tlayout.addChild(new ComboBox(null, ["item value 1"d, "item value 2"d, "item value 3"d, "item value 4"d, "item value 5"d, "item value 6"d]));
+
+    auto buttons = new HorizontalLayout();
+    buttons.addChild(new Button(null, "Ok"d));
+    buttons.addChild(new Button(null, "Cancel"d));
+    tlayout.addChild(new TextWidget(null, "Some buttons"d));
+    tlayout.addChild(buttons);
+
+    // create some widget to show in window
+    window.mainWidget = tlayout;
+
+TODO: screenshot
+
+## Loading layouts from DML
+
+Manual creation of widgets in code is boring.
+
+There is more convenient way to create complex layouts - using DML strings.
+
+DML stands for DlangUI Markup Language, and it's similar to QML used in QtQuick.
+
+Pass string with DML to parseML function to create layout according to your definition.
+
+To create layout similar to one in latest example, use following code:
+
+    auto layout = parseML(q{
+        TableLayout {
+            colCount: 2
+            margins: 20; padding: 10
+            backgroundColor: "#FFFFE0"
+            TextWidget { text: "Label 1" }
+            EditLine { text: "Some text for parameter 1" }
+            TextWidget { text: "Label 2" }
+            EditLine { text: "Some text for parameter 2" }
+            TextWidget { text: "Label 3" }
+            ComboBox { }
+            TextWidget { text: "Some buttons" }
+            HorizontalLayout {
+                Button { text: "Ok" }
+                Button { text: "Cancel" }
+            }
+        }
+    });
+
+    // create some widget to show in window
+    window.mainWidget = layout;
+
+TODO: screenshot
 
 More layouts documentation may be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/layouts.html)
 
