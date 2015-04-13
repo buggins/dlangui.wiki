@@ -3,6 +3,9 @@ This tutorial describes creation of simple DlangUI based application.
 
 ## Build requirements
 
+Examples can be built under Windows, Linux or Mac OSX.
+
+Sample output is shown for Windows.
 
 To build application you will need [DMD](http://dlang.org/download.html) 2.066 or newer compiler and [DUB](http://code.dlang.org/download) 0.9.23 or newer.
 
@@ -88,7 +91,39 @@ DUB fetches project dependencies from repository, then builds application.
 
 Executable will be placed into project directory unless other location is configured in `dub.json`
 
+Executable name by default matches project name (under Windows, it has .exe extension).
+
 Following line is actually produced by your application
 
     Edit source/app.d to start your project.
+
+
+## Modifying application code
+
+Edit file source/app.d - replace its content with following code:
+
+    import dlangui;
+
+    mixin APP_ENTRY_POINT;
+
+    /// entry point for dlangui based application
+    extern (C) int UIAppMain(string[] args) {
+        // create window
+        Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);
+
+        // create some widget to show in window
+        window.mainWidget = (new Button()).text("Hello, world!"d).margins(Rect(20,20,20,20));
+
+        // show window
+        window.show();
+
+        // run message loop
+        return Platform.instance.enterMessageLoop();
+    }
+
+Now build and run it:
+
+    dub run
+
+You will see window with single button stretched to window size.
 
