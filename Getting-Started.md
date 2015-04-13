@@ -61,6 +61,10 @@ Generated dub.json file content:
     	}
     }
 
+`"dlangui": "0.6.11"` is automatically added DlangUI library dependency, and instead of `0.6.11` you will see current version of DlangUI from DUB registry.
+
+Line `"dlangui": "0.6.11"` can be changed to `"dlangui": "~master"` for using latest version of DlangUI library (although it's deprecated), or to `"dlangui": "~>0.6.11"` if you want to use current or newer release version.
+
 Build and run your app - execute following `dub run` command inside `helloworld` directory:
 
     cd helloworld
