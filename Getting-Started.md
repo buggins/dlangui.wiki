@@ -218,6 +218,8 @@ Widget class documentation can be found [here](http://buggins.github.io/dlangui/
 
 Controls classes documentation can be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/controls.html).
 
+You can find source code of this project on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl)
+
 ## Layouts
 
 To show several widgets in window, you have to use group widgets, e.g. layouts to arrange them.
@@ -257,7 +259,7 @@ As well, let's put more widgets into layout - CheckBox and ImageTextButton:
     vlayout.addChild(new CheckBox(null, "Check box text"d));
     vlayout.addChild(new ImageTextButton(null, "dialog-ok", "Check box text"d));
 
-Final code:
+Final [code](https://github.com/buggins/dlangui-examples/tree/master/helloworl2):
 
     auto vlayout = new VerticalLayout();
     vlayout.margins = 20; // distance from window frame to vlayout background
@@ -280,9 +282,9 @@ Build and run our application:
 
 You should see following:
 
-TODO - screenshot
+![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot2.png)
 
-HorizontalLayout is similar to vertical one, but arranges children horizontally.
+HorizontalLayout is similar to vertical one, but arranges children horizontally. [Code](https://github.com/buggins/dlangui-examples/tree/master/helloworl3):
 
     auto hlayout = new HorizontalLayout();
     hlayout.margins = 20; // distance from window frame to vlayout background
@@ -301,11 +303,11 @@ HorizontalLayout is similar to vertical one, but arranges children horizontally.
 
 Screenshot:
 
-TODO - screenshot
+![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot3.png)
 
 Layouts may be nested - you can add layout as a child to another layout.
 
-E.g., let's add several RadioButtons arranged using HorizontalLayout as child of VerticalLayout
+E.g., let's [add](https://github.com/buggins/dlangui-examples/tree/master/helloworl4) several RadioButtons arranged using HorizontalLayout as child of VerticalLayout
 
     auto vlayout = new VerticalLayout();
     vlayout.margins = 20; // distance from window frame to vlayout background
@@ -334,7 +336,7 @@ E.g., let's add several RadioButtons arranged using HorizontalLayout as child of
     window.mainWidget = vlayout;
 
 
-TODO: screenshot
+![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot4.png)
 
 
 TableLayout is useful if you want to arrange items as a table with several columns and rows.
@@ -343,7 +345,7 @@ Create TableLayout, set colCount property to 2 for arranging items into a table 
 
 New widget type here: ComboBox.
 
-To show nested layouts, add HorizontalLayout with two buttons as last item of TableLayout.
+To show nested layouts, [add](https://github.com/buggins/dlangui-examples/tree/master/helloworl5) HorizontalLayout with two buttons as last item of TableLayout.
 
     auto tlayout = new TableLayout();
     tlayout.colCount = 2;
@@ -367,7 +369,8 @@ To show nested layouts, add HorizontalLayout with two buttons as last item of Ta
     // create some widget to show in window
     window.mainWidget = tlayout;
 
-TODO: screenshot
+![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot5.png)
+
 
 ## Loading layouts from DML
 
@@ -379,7 +382,7 @@ DML stands for DlangUI Markup Language, and it's similar to QML used in QtQuick.
 
 Pass string with DML to parseML function to create layout according to your definition.
 
-To create layout similar to one in latest example, use following code:
+To create layout similar to one in latest example, use following [code](https://github.com/buggins/dlangui-examples/tree/master/helloworl6):
 
     // create layout from DML
     auto layout = parseML(q{
@@ -404,8 +407,7 @@ To create layout similar to one in latest example, use following code:
     // set window content widget
     window.mainWidget = layout;
 
-TODO: screenshot
-
+![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot6.png)
 
 
 More layouts documentation may be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/layouts.html)
