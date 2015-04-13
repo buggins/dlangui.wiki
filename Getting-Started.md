@@ -187,6 +187,7 @@ We need to set `window.mainWidget` property to some widget we want to display in
 Widgets are DlangUI classes inherited from dlangui.widgets.widget.Widget which can be show on screen. Some widgets can contain nested widgets. Widgets with main purpose to arrange its children are called Layouts.
 
 There is a set of controls widgets available in DlangUI, most frequently used are:
+* TextWidget
 * Button
 * ImageButton
 * TextImageButton
@@ -205,14 +206,21 @@ But instead it can be written in following way:
     // use created widget as window content widget
     window.mainWidget = btn;
 
-Widget class documentation can be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/widget.html) 
-
 Property `text` usually corresponds to text shown on widget. For button, it's button label.
 
-Property `margin` is distance from this widget to other widgets or parent widget bounds. Widget background will be shown using specified margins.
+Property `margin` is distance from this widget to other widgets or parent widget bounds. Widget background will be shown using specified margins. Rect struct specifies values for left, top, right, bottom sides.
 
 Property `padding` is distance from widget background to its contents. Margins and paddings are similar to ones in CSS.
 
+Widget class documentation can be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/widget.html) 
+
+Other useful properties: `textColor`, `fontSize`, `alignment`, `backgroundColor`.
+
+## Layouts
+
+To show several widgets in window, you have to use layouts to arrange them.
+
+Layouts in DlangUI are similar to layouts in [Android](http://developer.android.com/guide/topics/ui/declaring-layout.html) or [Qt](http://doc.qt.io/qt-5/layout.html)
 
 ## Source code on GitHub
 
