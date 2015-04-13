@@ -131,3 +131,5 @@ Now build and run it:
 
 You will see window with single button stretched to window size.
 
+![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/screenshot-helloworld.png)
+
