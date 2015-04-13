@@ -51,10 +51,44 @@ Generated dub.json file content:
     {
     	"name": "helloworld",
     	"description": "A minimal D application.",
-    	"copyright": "Copyright © 2015, vlopatin",
-    	"authors": ["vlopatin"],
+    	"copyright": "Copyright © 2015, username",
+    	"authors": ["username"],
     	"dependencies": {
     		"dlangui": "0.6.11"
     	}
     }
+
+Build and run your app - execute following `dub run` command inside `helloworld` directory:
+
+    cd helloworld
+    dub run
+
+You will see output similar to
+
+    D:\projects\d\dlangui-examples\helloworld>dub run
+    Fetching derelict-sdl2 1.9.5 (getting selected version)...
+    Placing derelict-sdl2 1.9.5 to C:\Users\vlopatin\AppData\Roaming\dub\packages\...
+    Target gl3n 1.0.1 is up to date. Use --force to rebuild.
+    Target dlib 0.5.2 is up to date. Use --force to rebuild.
+    Target derelict-util 1.9.1 is up to date. Use --force to rebuild.
+    Target derelict-ft 1.0.2 is up to date. Use --force to rebuild.
+    Building derelict-sdl2 1.9.5 configuration "library", build type debug.
+    Running dmd...
+    Target derelict-gl3 1.0.12 is up to date. Use --force to rebuild.
+    Building dlangui 0.6.11 configuration "default", build type debug.
+    Running dmd...
+    Building helloworld ~master configuration "application", build type debug.
+    Compiling using dmd...
+    Linking...
+    Copying files for dlangui...
+    Running .\helloworld.exe
+    Edit source/app.d to start your project.
+
+DUB fetches project dependencies from repository, then builds application.
+
+Executable will be placed into project directory unless other location is configured in `dub.json`
+
+Following line is actually produced by your application
+
+    Edit source/app.d to start your project.
 
