@@ -220,6 +220,38 @@ Controls classes documentation can be found [here](http://buggins.github.io/dlan
 
 You can find source code of this project on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl)
 
+Widget classes have default constructor without parameters.
+
+But often it's more convenient to use constructors with parameters - to set some properties on creation.
+
+First constructor parameter is usually widget ID - string which can be used to find child item in parent, or to distinguish between event sources in shared event (signal) handlers. Can be set to null if you are not planning to access widget by id.
+
+E.g. Button widget constructor takes two parameters: first is ID and second is label text.
+
+Following code
+
+    auto btn = new Button("btn1", "Button 1"d); // button with id="btn1" and label "Button 1"
+
+is equivalent of
+
+    auto btn = new Button(); // button with id="btn1" and label "Button 1"
+    btn.id = "btn1"d;
+    btn.text = "Button 1"d;
+
+As well, most of widget properties return widget reference, and therefore can be chained.
+
+    auto btn = (new Button("btn1", "Button 1"d)).padding(5).margins(10).textColor(0xFF0000).fontSize(30);
+
+can be written instead of
+
+    auto btn = new Button("btn1", "Button 1"d);
+    btn.padding = 5;
+    btn.margins = 10;
+    btn.textColor = 0xFF0000;
+    btn.fontSize = 30;
+
+
+
 ## Layouts
 
 To show several widgets in window, you have to use group widgets, e.g. layouts to arrange them.
@@ -409,9 +441,67 @@ To create layout similar to one in latest example, use following [code](https://
 
 ![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot6.png)
 
-
 More layouts documentation may be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/layouts.html)
 
-## Source code on GitHub
+## Signal handlers
 
-You can get source code for this project from [dlangui-examples](https://github.com/buggins/dlangui-examples/tree/master/helloworld) GitHub repository.
+Let's add some actions on button press.
+
+To do something action on events like button click, combobox item selection, tree item selection, editor content change you need to set signal handlers for widgets.
+
+Let's create table layout with edit line and two buttons, Ok and Cancel.
+
+    auto tlayout = new TableLayout();
+    tlayout.colCount = 2;
+    tlayout.margins = 20; // distance from window frame to vlayout background
+    tlayout.padding = 10; // distance from vlayout background bound to child widgets
+    tlayout.backgroundColor = 0xFFFFE0; // yellow background color
+
+    tlayout.addChild(new TextWidget(null, "Label 1"d));
+    auto edit1 = new EditLine(null, "Some text for parameter 1"d);
+    tlayout.addChild(edit1);
+
+    auto buttons = new HorizontalLayout();
+    auto btn1 = new Button(null, "Ok"d);
+    buttons.addChild(btn1);
+    auto btn2 = new Button(null, "Cancel"d);
+    buttons.addChild(btn2);
+    tlayout.addChild(new TextWidget(null, ""d));
+    tlayout.addChild(buttons);
+
+Note that we put EditLine and Button references to variables to provide access to them.
+
+Let's add onClick signal handlers for btn1 and btn2.
+
+On btn1 click let's show message box with text taken from editor.
+
+    // assign Ok button onClick handler: show content of editor
+    btn1.onClickListener = delegate(Widget src) {
+        window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
+        return true;
+    };
+
+On btn2 click let's just close the window.
+
+    // assign Cancel button onClick handler
+    btn2.onClickListener = delegate(Widget src) {
+        window.close();
+        return true;
+    };
+
+Widgets have onClickListener signal property. You need to assign delegate of proper type (for onClickListener - bool delegate with single Widget parameter, which holds reference of widget which is source of signal) or some class implementing interface of proper type (in case of onClickListener - OnClickHandler; corresponding method of this class will be called in this case). 
+
+Handler of onClickListener signal should return true if signal is processed.
+
+Assignment of handler to signal removes all previous assignments.
+
+Connect method or ~= operator will append new handler to list of existing handlers.
+
+    btn1.onClickListener.connect(delegate(Widget src) {
+        window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
+        return true;
+    });
+
+`window.showMessageBox()` method shows message box with specified title and text.
+
+TODO: screenshot
