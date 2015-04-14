@@ -572,6 +572,7 @@ Other useful signals are:
 | Widget | onMouseListener | called when mouse event occurs; return true if event is processed and no default handling is needed | OnMouseHandler | bool onMouse (Widget source, MouseEvent event); |
 | ScrollBar | onScrollEventListener | called when scrollbar state (e.g. position) is changed | OnScrollHandler | bool onScrollEvent (AbstractSlider source, ScrollEvent event); |
 | ComboBox | onItemClickListener | called when checkbox item is selected | OnItemSelectedHandler | bool onItemSelected (Widget source, int itemIndex); |
-| Lists | onItemSelectedListener | called when list item is selected | OnItemSelectedHandler | bool onItemSelected (Widget source, int itemIndex); |
-| Lists | onItemClickListener | called when list item is clicked or Enter key is pressed | OnItemClickHandler | bool onItemClick (Widget source, int itemIndex); |
-
+| List Widgets | onItemSelectedListener | called when list item is selected | OnItemSelectedHandler | bool onItemSelected (Widget source, int itemIndex); |
+| List Widgets | onItemClickListener | called when list item is clicked or Enter key is pressed | OnItemClickHandler | bool onItemClick (Widget source, int itemIndex); |
+| Grid Widgets | onCellSelected | called when cell is selected | CellSelectedHandler | void onCellSelected (GridWidgetBase source, int col, int row); |
+| Grid Widgets | onCellActivated | called when cell is selected | CellActivatedHandler | void onCellActivated (GridWidgetBase source, int col, int row); |
