@@ -561,3 +561,11 @@ As well, as an event handler delegate you can use method of any class, if it has
     //btn2.onClickListener.disconnect(&cancelClickHandler.onCancelButtonClick);
 
 Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl8)
+
+Other useful signals are:
+
+* Widget.onCheckChangeListener : Signal!OnCheckHandler : bool onCheckChanged(Widget source, bool checked);
+* Widget.onFocusChangeListener : Signal!OnFocusHandler : bool onFocusChanged(Widget source, bool focused);
+* Widget.onKeyListener : Signal!OnKeyHandler : bool onKey(Widget source, KeyEvent event);
+* Widget.onMouseListener : Signal!OnMouseHandler : bool onMouse(Widget source, MouseEvent event);
+* ScrollBar.onScrollEventListener : Signal!OnScrollHandler : bool onScrollEvent(AbstractSlider source, ScrollEvent event);
