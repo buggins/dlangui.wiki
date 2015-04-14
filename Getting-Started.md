@@ -564,10 +564,14 @@ Full project code for this example is available on [GitHub](https://github.com/b
 
 Other useful signals are:
 
-| type | signal | Description | Interface | handler signature |
+| type | signal | description | interface | handler signature |
 |------|--------|-------------|-----------|-------------------|
 | Widget | onCheckChangeListener | called when Checked state is changed (usually used in checkboxes and radio buttons | OnCheckHandler | bool onCheckChanged (Widget source, bool checked); |
 | Widget | onFocusChangeListener | called when widget focus state is changed | OnFocusHandler | bool onFocusChanged (Widget source, bool focused); |
 | Widget | onKeyListener | called when key event occurs; return true if event is processed and no default handling is needed | OnKeyHandler | bool onKey (Widget source, KeyEvent event); |
 | Widget | onMouseListener | called when mouse event occurs; return true if event is processed and no default handling is needed | OnMouseHandler | bool onMouse (Widget source, MouseEvent event); |
 | ScrollBar | onScrollEventListener | called when scrollbar state (e.g. position) is changed | OnScrollHandler | bool onScrollEvent (AbstractSlider source, ScrollEvent event); |
+| ComboBox | onItemClickListener | called when checkbox item is selected | OnItemSelectedHandler | bool onItemSelected (Widget source, int itemIndex); |
+| Lists | onItemSelectedListener | called when list item is selected | OnItemSelectedHandler | bool onItemSelected (Widget source, int itemIndex); |
+| Lists | onItemClickListener | called when list item is clicked or Enter key is pressed | OnItemClickHandler | bool onItemClick (Widget source, int itemIndex); |
+
