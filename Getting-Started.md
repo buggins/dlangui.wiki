@@ -577,3 +577,38 @@ Commonly used signals are:
 | List Widgets | itemClick | called when list item is clicked or Enter key is pressed | OnItemClickHandler | bool onItemClick (Widget source, int itemIndex); |
 | Grid Widgets | cellSelected | called when cell is selected | CellSelectedHandler | void onCellSelected (GridWidgetBase source, int col, int row); |
 | Grid Widgets | cellActivated | called when cell is selected | CellActivatedHandler | void onCellActivated (GridWidgetBase source, int col, int row); |
+
+## Accessing child widgets
+
+Often, especially when layout is created by loading from DML, you need access to child items.
+
+Use `childById` method to search in widget tree by widget id.
+
+You have to specify widget ids to use childById method.
+
+Example:
+
+    // create layout from DML
+    auto layout = parseML(q{
+        TableLayout {
+            colCount: 2
+            margins: 20; padding: 10
+            backgroundColor: "#FFFFE0"
+            TextWidget { text: "Label 1" }
+            EditLine { id: edParam1; text: "Some text for parameter 1" }
+            TextWidget { text: "Label 2" }
+            EditLine { id: edParam2; text: "Some text for parameter 2" }
+            TextWidget { text: "Label 3" }
+            ComboBox { id: cbOptions }
+            TextWidget { text: "Some buttons" }
+            HorizontalLayout {
+                Button { id: btnOk; text: "Ok" }
+                Button { id: btnCancel; text: "Cancel" }
+            }
+        }
+    });
+    // access individual widgets by id
+    layout.childById("btnOk").click = delegate(Widget src) {
+        showMessageBox("Editors content:"d, "Edit1: "d ~ layout.childById("edParam1").text);
+    };
+    
