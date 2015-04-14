@@ -564,10 +564,10 @@ Full project code for this example is available on [GitHub](https://github.com/b
 
 Other useful signals are:
 
-| type.signalField | Signal definition | handler signature |
-|------------------|-------------------|-------------------|
-| Widget.onCheckChangeListener | Signal!OnCheckHandler | bool onCheckChanged(Widget source, bool checked); |
-| Widget.onFocusChangeListener | Signal!OnFocusHandler | bool onFocusChanged(Widget source, bool focused); |
-| Widget.onKeyListener | Signal!OnKeyHandler | bool onKey(Widget source, KeyEvent event); |
-* Widget.onMouseListener : Signal!OnMouseHandler : bool onMouse(Widget source, MouseEvent event);
-* ScrollBar.onScrollEventListener : Signal!OnScrollHandler : bool onScrollEvent(AbstractSlider source, ScrollEvent event);
+| type.signalField | Description | Signal definition | handler signature |
+|------------------|-------------|-------------------|-------------------|
+| Widget.onCheckChangeListener | called when Checked state is changed (usually used in checkboxes and radio buttons | Signal!OnCheckHandler | bool onCheckChanged(Widget source, bool checked); |
+| Widget.onFocusChangeListener | called when widget focus state is changed | Signal!OnFocusHandler | bool onFocusChanged(Widget source, bool focused); |
+| Widget.onKeyListener | called when key event occurs; return true if event is processed and no default handling is needed | Signal!OnKeyHandler | bool onKey(Widget source, KeyEvent event); |
+| Widget.onMouseListener | called when mouse event occurs; return true if event is processed and no default handling is needed | Signal!OnMouseHandler | bool onMouse(Widget source, MouseEvent event); |
+| ScrollBar.onScrollEventListener | called when scrollbar state (e.g. position) is changed | Signal!OnScrollHandler | bool onScrollEvent(AbstractSlider source, ScrollEvent event); |
