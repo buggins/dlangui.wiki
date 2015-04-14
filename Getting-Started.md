@@ -564,8 +564,8 @@ Full project code for this example is available on [GitHub](https://github.com/b
 
 Other useful signals are:
 
-| type | signal | description | interface | handler signature |
-|------|--------|-------------|-----------|-------------------|
+| type | signal     | description                     | interface   |        handler signature |
+|------|------------|---------------------------------|-------------|--------------------------|
 | Widget | onCheckChangeListener | called when Checked state is changed (usually used in checkboxes and radio buttons | OnCheckHandler | bool onCheckChanged (Widget source, bool checked); |
 | Widget | onFocusChangeListener | called when widget focus state is changed | OnFocusHandler | bool onFocusChanged (Widget source, bool focused); |
 | Widget | onKeyListener | called when key event occurs; return true if event is processed and no default handling is needed | OnKeyHandler | bool onKey (Widget source, KeyEvent event); |
