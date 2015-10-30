@@ -41,24 +41,28 @@ Following directory structure will be created by DUB for our new project:
 
 Generated app.d file content:
 
-    import std.stdio;
+```d
+import std.stdio;
 
-    void main()
-    {
-    	writeln("Edit source/app.d to start your project.");
-    }
+void main()
+{
+    writeln("Edit source/app.d to start your project.");
+}
+```
 
 Generated dub.json file content:
 
-    {
-    	"name": "helloworld",
-    	"description": "A minimal D application.",
-    	"copyright": "Copyright © 2015, username",
-    	"authors": ["username"],
-    	"dependencies": {
-    		"dlangui": "0.6.11"
-    	}
-    }
+```json
+{
+	"name": "helloworld",
+	"description": "A minimal D application.",
+	"copyright": "Copyright © 2015, username",
+	"authors": ["username"],
+	"dependencies": {
+		"dlangui": "0.6.11"
+	}
+}
+```
 
 `"dlangui": "0.6.11"` is automatically added DlangUI library dependency, and instead of `0.6.11` you will see current version of DlangUI from DUB registry.
 
@@ -105,24 +109,26 @@ Following line is actually produced by your application
 
 Edit file source/app.d - replace its content with following code:
 
-    import dlangui;
+```d
+import dlangui;
 
-    mixin APP_ENTRY_POINT;
+mixin APP_ENTRY_POINT;
 
-    /// entry point for dlangui based application
-    extern (C) int UIAppMain(string[] args) {
-        // create window
-        Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);
+/// entry point for dlangui based application
+extern (C) int UIAppMain(string[] args) {
+    // create window
+    Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);
 
-        // create some widget to show in window
-        window.mainWidget = (new Button()).text("Hello, world!"d).margins(Rect(20,20,20,20));
+    // create some widget to show in window
+    window.mainWidget = (new Button()).text("Hello, world!"d).margins(Rect(20,20,20,20));
 
-        // show window
-        window.show();
+    // show window
+    window.show();
 
-        // run message loop
-        return Platform.instance.enterMessageLoop();
-    }
+    // run message loop
+    return Platform.instance.enterMessageLoop();
+}
+```
 
 Now build and run it:
 
@@ -144,31 +150,37 @@ You will see window with single button stretched to window size.
 
 UIAppMain contents:
 
-`Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);`
+```d
+Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);
+```
 
 This line creates OS window to show GUI inside. `Platform.instance` is singleton instance of Platform - abstraction layer to hide OS dependent code.
 
 Most important methods of Platform object are `createWindow` and `enterMessageLoop`.
 
-    Window createWindow(
-        dstring windowCaption, // window caption
-        Window parent,         // parent window, pass null for main (first) window.
-        uint flags = WindowFlag.Resizable, // various flags - bit fields from WindowFlag enum values
-        uint width = 0,        // initial window width
-        uint height = 0        // initial window height
-    );
+```d
+Window createWindow(
+    dstring windowCaption, // window caption
+    Window parent,         // parent window, pass null for main (first) window.
+    uint flags = WindowFlag.Resizable, // various flags - bit fields from WindowFlag enum values
+    uint width = 0,        // initial window width
+    uint height = 0        // initial window height
+);
+```
 
 Available window flags:
 
-    /// window creation flags
-    enum WindowFlag : uint {
-        /// window can be resized
-        Resizable = 1,
-        /// window should be shown in fullscreen mode
-        Fullscreen = 2,
-        /// modal window - grabs input focus
-        Modal = 4,
-    }
+```d
+/// window creation flags
+enum WindowFlag : uint {
+    /// window can be resized
+    Resizable = 1,
+    /// window should be shown in fullscreen mode
+    Fullscreen = 2,
+    /// modal window - grabs input focus
+    Modal = 4,
+}
+```
 
 If `WindowFlag.Resizable` is not specified, window size will be calculated automatically based on window content widget size.
 
@@ -180,7 +192,9 @@ Line started with `window.mainWidget =` assigns content widget for window. You m
 
 Most important part in our application is following line.
 
-        window.mainWidget = (new Button()).text("Hello, world!"d).margins(Rect(20,20,20,20));
+```d
+    window.mainWidget = (new Button()).text("Hello, world!"d).margins(Rect(20,20,20,20));
+``` 
 
 We need to set `window.mainWidget` property to some widget we want to display inside of window.
 
@@ -198,13 +212,15 @@ In this example we are creating Button widget. We are doing in in single line us
 
 But instead it can be written in following way:
 
-    // create button
-    auto btn = new Button();
-    // change some properties
-    btn.text = "Hello, world!"d;
-    btn.margins = Rect(20,20,20,20);
-    // use created widget as window content widget
-    window.mainWidget = btn;
+```d
+// create button
+auto btn = new Button();
+// change some properties
+btn.text = "Hello, world!"d;
+btn.margins = Rect(20,20,20,20);
+// use created widget as window content widget
+window.mainWidget = btn;
+```
 
 Property `text` usually corresponds to text shown on widget. For button, it's button label.
 
@@ -230,26 +246,33 @@ E.g. Button widget constructor takes two parameters: first is ID and second is l
 
 Following code
 
-    auto btn = new Button("btn1", "Button 1"d); // button with id="btn1" and label "Button 1"
+```d
+auto btn = new Button("btn1", "Button 1"d); // button with id="btn1" and label "Button 1"
+```
 
 is equivalent of
 
-    auto btn = new Button(); // button with id="btn1" and label "Button 1"
-    btn.id = "btn1"d;
-    btn.text = "Button 1"d;
+```d
+auto btn = new Button(); // button with id="btn1" and label "Button 1"
+btn.id = "btn1"d;
+btn.text = "Button 1"d;
+```
 
 As well, most of widget properties return widget reference, and therefore can be chained.
 
-    auto btn = (new Button("btn1", "Button 1"d)).padding(5).margins(10).textColor(0xFF0000).fontSize(30);
+```d
+auto btn = (new Button("btn1", "Button 1"d)).padding(5).margins(10).textColor(0xFF0000).fontSize(30);
+```
 
 can be written instead of
 
-    auto btn = new Button("btn1", "Button 1"d);
-    btn.padding = 5;
-    btn.margins = 10;
-    btn.textColor = 0xFF0000;
-    btn.fontSize = 30;
-
+```d
+auto btn = new Button("btn1", "Button 1"d);
+btn.padding = 5;
+btn.margins = 10;
+btn.textColor = 0xFF0000;
+btn.fontSize = 30;
+```
 
 
 ## Layouts
@@ -268,45 +291,57 @@ Commonly used layouts:
 
 E.g. we need Create layout as any other widget:
 
-    auto vlayout = new VerticalLayout();
+```d
+auto vlayout = new VerticalLayout();
+```
 
 Then you can add children to it:
 
-    vlayout.addChild(new TextWidget(null, "First text item"d));
-    vlayout.addChild(new TextWidget(null, "Second text item"d));
-    vlayout.addChild(new TextWidget(null, "Third text item"d));
+```d
+vlayout.addChild(new TextWidget(null, "First text item"d));
+vlayout.addChild(new TextWidget(null, "Second text item"d));
+vlayout.addChild(new TextWidget(null, "Third text item"d));
+```
 
 Then you can use created layout as window content:
 
-    window.mainWidget = vlayout;
+```d
+window.mainWidget = vlayout;
+```
 
 To show how padding, margins and background colors properties work, let's set them for our layout.
 
-    vlayout.margins = 20; // distance from window frame to vlayout background
-    vlayout.padding = 10; // distance from vlayout background bound to child widgets
-    vlayout.backgroundColor = 0xFFFFC0; // yellow background color 0xAARRGGBB
+```d
+vlayout.margins = 20; // distance from window frame to vlayout background
+vlayout.padding = 10; // distance from vlayout background bound to child widgets
+vlayout.backgroundColor = 0xFFFFC0; // yellow background color 0xAARRGGBB
+```
 
 As well, let's put more widgets into layout - CheckBox and ImageTextButton:
 
-    vlayout.addChild(new CheckBox(null, "Check box text"d));
-    vlayout.addChild(new ImageTextButton(null, "dialog-ok", "Check box text"d));
+```d
+vlayout.addChild(new CheckBox(null, "Check box text"d));
+vlayout.addChild(new ImageTextButton(null, "dialog-ok", "Check box text"d));
+```
 
 Final [code](https://github.com/buggins/dlangui-examples/tree/master/helloworl2):
 
-    auto vlayout = new VerticalLayout();
-    vlayout.margins = 20; // distance from window frame to vlayout background
-    vlayout.padding = 10; // distance from vlayout background bound to child widgets
-    vlayout.backgroundColor = 0xFFFFC0; // yellow background color
+```d
+auto vlayout = new VerticalLayout();
+vlayout.margins = 20; // distance from window frame to vlayout background
+vlayout.padding = 10; // distance from vlayout background bound to child widgets
+vlayout.backgroundColor = 0xFFFFC0; // yellow background color
 
-    // put some widgets into background
-    vlayout.addChild(new TextWidget(null, "First text item"d));
-    vlayout.addChild(new TextWidget(null, "Second text item"d));
-    vlayout.addChild(new TextWidget(null, "Third text item"d));
-    vlayout.addChild(new CheckBox(null, "Check box text"d));
-    vlayout.addChild(new ImageTextButton(null, "dialog-ok", "Check box text"d));
+// put some widgets into background
+vlayout.addChild(new TextWidget(null, "First text item"d));
+vlayout.addChild(new TextWidget(null, "Second text item"d));
+vlayout.addChild(new TextWidget(null, "Third text item"d));
+vlayout.addChild(new CheckBox(null, "Check box text"d));
+vlayout.addChild(new ImageTextButton(null, "dialog-ok", "Check box text"d));
 
-    // create some widget to show in window
-    window.mainWidget = vlayout;
+// create some widget to show in window
+window.mainWidget = vlayout;
+```
 
 Build and run our application:
 
@@ -318,20 +353,22 @@ You should see following:
 
 HorizontalLayout is similar to vertical one, but arranges children horizontally. [Code](https://github.com/buggins/dlangui-examples/tree/master/helloworl3):
 
-    auto hlayout = new HorizontalLayout();
-    hlayout.margins = 20; // distance from window frame to vlayout background
-    hlayout.padding = 10; // distance from vlayout background bound to child widgets
-    hlayout.backgroundColor = 0xFFFFC0; // yellow background color
+```d
+auto hlayout = new HorizontalLayout();
+hlayout.margins = 20; // distance from window frame to vlayout background
+hlayout.padding = 10; // distance from vlayout background bound to child widgets
+hlayout.backgroundColor = 0xFFFFC0; // yellow background color
 
-    // put some widgets into background
-    hlayout.addChild(new TextWidget(null, "First text item"d));
-    hlayout.addChild(new TextWidget(null, "Second text item"d));
-    hlayout.addChild(new TextWidget(null, "Third text item"d));
-    hlayout.addChild(new CheckBox(null, "Check box text"d));
-    hlayout.addChild(new ImageTextButton(null, "dialog-ok", "Check box text"d));
+// put some widgets into background
+hlayout.addChild(new TextWidget(null, "First text item"d));
+hlayout.addChild(new TextWidget(null, "Second text item"d));
+hlayout.addChild(new TextWidget(null, "Third text item"d));
+hlayout.addChild(new CheckBox(null, "Check box text"d));
+hlayout.addChild(new ImageTextButton(null, "dialog-ok", "Check box text"d));
 
-    // create some widget to show in window
-    window.mainWidget = hlayout;
+// create some widget to show in window
+window.mainWidget = hlayout;
+```
 
 Screenshot:
 
@@ -341,31 +378,33 @@ Layouts may be nested - you can add layout as a child to another layout.
 
 E.g., let's [add](https://github.com/buggins/dlangui-examples/tree/master/helloworl4) several RadioButtons arranged using HorizontalLayout as child of VerticalLayout
 
-    auto vlayout = new VerticalLayout();
-    vlayout.margins = 20; // distance from window frame to vlayout background
-    vlayout.padding = 10; // distance from vlayout background bound to child widgets
-    vlayout.backgroundColor = 0xFFFFC0; // yellow background color
+```d
+auto vlayout = new VerticalLayout();
+vlayout.margins = 20; // distance from window frame to vlayout background
+vlayout.padding = 10; // distance from vlayout background bound to child widgets
+vlayout.backgroundColor = 0xFFFFC0; // yellow background color
 
-    // put some widgets into background
-    vlayout.addChild(new TextWidget(null, "First text item"d));
-    vlayout.addChild(new TextWidget(null, "Second text item"d));
-    vlayout.addChild(new TextWidget(null, "Third text item"d));
+// put some widgets into background
+vlayout.addChild(new TextWidget(null, "First text item"d));
+vlayout.addChild(new TextWidget(null, "Second text item"d));
+vlayout.addChild(new TextWidget(null, "Third text item"d));
 
-    // HorizontalLayout inside of VerticalLayout
+// HorizontalLayout inside of VerticalLayout
 
-    auto hlayout1 = new HorizontalLayout();
-    hlayout1.backgroundColor = 0xE0FFFF; // different background for horizontal layout
+auto hlayout1 = new HorizontalLayout();
+hlayout1.backgroundColor = 0xE0FFFF; // different background for horizontal layout
 
-    // put some widgets into background
-    hlayout1.addChild(new RadioButton(null, "RadioButton1"d));
-    hlayout1.addChild(new RadioButton(null, "RadioButton2"d));
-    hlayout1.addChild(new RadioButton(null, "RadioButton3"d));
-    hlayout1.addChild(new RadioButton(null, "RadioButton4"d));
+// put some widgets into background
+hlayout1.addChild(new RadioButton(null, "RadioButton1"d));
+hlayout1.addChild(new RadioButton(null, "RadioButton2"d));
+hlayout1.addChild(new RadioButton(null, "RadioButton3"d));
+hlayout1.addChild(new RadioButton(null, "RadioButton4"d));
 
-    vlayout.addChild(hlayout1);
+vlayout.addChild(hlayout1);
 
-    // create some widget to show in window
-    window.mainWidget = vlayout;
+// create some widget to show in window
+window.mainWidget = vlayout;
+```
 
 
 ![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot4.png)
@@ -379,27 +418,29 @@ New widget type here: ComboBox.
 
 To show nested layouts, [add](https://github.com/buggins/dlangui-examples/tree/master/helloworl5) HorizontalLayout with two buttons as last item of TableLayout.
 
-    auto tlayout = new TableLayout();
-    tlayout.colCount = 2;
-    tlayout.margins = 20; // distance from window frame to vlayout background
-    tlayout.padding = 10; // distance from vlayout background bound to child widgets
-    tlayout.backgroundColor = 0xFFFFE0; // yellow background color
+```d
+auto tlayout = new TableLayout();
+tlayout.colCount = 2;
+tlayout.margins = 20; // distance from window frame to vlayout background
+tlayout.padding = 10; // distance from vlayout background bound to child widgets
+tlayout.backgroundColor = 0xFFFFE0; // yellow background color
 
-    tlayout.addChild(new TextWidget(null, "Label 1"d));
-    tlayout.addChild(new EditLine(null, "Some text for parameter 1"d));
-    tlayout.addChild(new TextWidget(null, "Label 2"d));
-    tlayout.addChild(new EditLine(null, "Some text for parameter 2"d));
-    tlayout.addChild(new TextWidget(null, "Label 3"d));
-    tlayout.addChild(new ComboBox(null, ["item value 1"d, "item value 2"d, "item value 3"d, "item value 4"d, "item value 5"d, "item value 6"d]));
+tlayout.addChild(new TextWidget(null, "Label 1"d));
+tlayout.addChild(new EditLine(null, "Some text for parameter 1"d));
+tlayout.addChild(new TextWidget(null, "Label 2"d));
+tlayout.addChild(new EditLine(null, "Some text for parameter 2"d));
+tlayout.addChild(new TextWidget(null, "Label 3"d));
+tlayout.addChild(new ComboBox(null, ["item value 1"d, "item value 2"d, "item value 3"d, "item value 4"d, "item value 5"d, "item value 6"d]));
 
-    auto buttons = new HorizontalLayout();
-    buttons.addChild(new Button(null, "Ok"d));
-    buttons.addChild(new Button(null, "Cancel"d));
-    tlayout.addChild(new TextWidget(null, "Some buttons"d));
-    tlayout.addChild(buttons);
+auto buttons = new HorizontalLayout();
+buttons.addChild(new Button(null, "Ok"d));
+buttons.addChild(new Button(null, "Cancel"d));
+tlayout.addChild(new TextWidget(null, "Some buttons"d));
+tlayout.addChild(buttons);
 
-    // create some widget to show in window
-    window.mainWidget = tlayout;
+// create some widget to show in window
+window.mainWidget = tlayout;
+```
 
 ![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot5.png)
 
@@ -416,28 +457,30 @@ Pass string with DML to parseML function to create layout according to your defi
 
 To create layout similar to one in latest example, use following [code](https://github.com/buggins/dlangui-examples/tree/master/helloworl6):
 
-    // create layout from DML
-    auto layout = parseML(q{
-        TableLayout {
-            colCount: 2
-            margins: 20; padding: 10
-            backgroundColor: "#FFFFE0"
-            TextWidget { text: "Label 1" }
-            EditLine { text: "Some text for parameter 1" }
-            TextWidget { text: "Label 2" }
-            EditLine { text: "Some text for parameter 2" }
-            TextWidget { text: "Label 3" }
-            ComboBox { }
-            TextWidget { text: "Some buttons" }
-            HorizontalLayout {
-                Button { text: "Ok" }
-                Button { text: "Cancel" }
-            }
+```d
+// create layout from DML
+auto layout = parseML(q{
+    TableLayout {
+        colCount: 2
+        margins: 20; padding: 10
+        backgroundColor: "#FFFFE0"
+        TextWidget { text: "Label 1" }
+        EditLine { text: "Some text for parameter 1" }
+        TextWidget { text: "Label 2" }
+        EditLine { text: "Some text for parameter 2" }
+        TextWidget { text: "Label 3" }
+        ComboBox { }
+        TextWidget { text: "Some buttons" }
+        HorizontalLayout {
+            Button { text: "Ok" }
+            Button { text: "Cancel" }
         }
-    });
+    }
+});
 
-    // set window content widget
-    window.mainWidget = layout;
+// set window content widget
+window.mainWidget = layout;
+```
 
 ![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot6.png)
 
@@ -451,23 +494,25 @@ To do something action on events like button click, combobox item selection, tre
 
 Let's create table layout with edit line and two buttons, Ok and Cancel.
 
-    auto tlayout = new TableLayout();
-    tlayout.colCount = 2;
-    tlayout.margins = 20; // distance from window frame to vlayout background
-    tlayout.padding = 10; // distance from vlayout background bound to child widgets
-    tlayout.backgroundColor = 0xFFFFE0; // yellow background color
+```d
+auto tlayout = new TableLayout();
+tlayout.colCount = 2;
+tlayout.margins = 20; // distance from window frame to vlayout background
+tlayout.padding = 10; // distance from vlayout background bound to child widgets
+tlayout.backgroundColor = 0xFFFFE0; // yellow background color
 
-    tlayout.addChild(new TextWidget(null, "Label 1"d));
-    auto edit1 = new EditLine(null, "Some text for parameter 1"d);
-    tlayout.addChild(edit1);
+tlayout.addChild(new TextWidget(null, "Label 1"d));
+auto edit1 = new EditLine(null, "Some text for parameter 1"d);
+tlayout.addChild(edit1);
 
-    auto buttons = new HorizontalLayout();
-    auto btn1 = new Button(null, "Ok"d);
-    buttons.addChild(btn1);
-    auto btn2 = new Button(null, "Cancel"d);
-    buttons.addChild(btn2);
-    tlayout.addChild(new TextWidget(null, ""d));
-    tlayout.addChild(buttons);
+auto buttons = new HorizontalLayout();
+auto btn1 = new Button(null, "Ok"d);
+buttons.addChild(btn1);
+auto btn2 = new Button(null, "Cancel"d);
+buttons.addChild(btn2);
+tlayout.addChild(new TextWidget(null, ""d));
+tlayout.addChild(buttons);
+```
 
 Note that we put EditLine and Button references to variables to provide access to them.
 
@@ -475,19 +520,23 @@ Let's add onClick signal handlers for btn1 and btn2.
 
 On btn1 click let's show message box with text taken from editor.
 
-    // assign Ok button onClick handler: show content of editor
-    btn1.onClickListener = delegate(Widget src) {
-        window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
-        return true;
-    };
+```d
+// assign Ok button onClick handler: show content of editor
+btn1.onClickListener = delegate(Widget src) {
+    window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
+    return true;
+};
+```
 
 On btn2 click let's just close the window.
 
-    // assign Cancel button onClick handler
-    btn2.onClickListener = delegate(Widget src) {
-        window.close();
-        return true;
-    };
+```d
+// assign Cancel button onClick handler
+btn2.onClickListener = delegate(Widget src) {
+    window.close();
+    return true;
+};
+```
 
 Widgets have onClickListener signal property. You need to assign delegate of proper type (for onClickListener - bool delegate with single Widget parameter, which holds reference of widget which is source of signal) or some class implementing interface of proper type (in case of onClickListener - OnClickHandler; corresponding method of this class will be called in this case). 
 
@@ -497,10 +546,12 @@ Assignment of handler to signal removes all previous assignments.
 
 Connect method or ~= operator will append new handler to list of existing handlers.
 
-    btn1.onClickListener.connect(delegate(Widget src) {
-        window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
-        return true;
-    });
+```d
+btn1.onClickListener.connect(delegate(Widget src) {
+    window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
+    return true;
+});
+```
 
 `window.showMessageBox()` method shows message box with specified title and text.
 
@@ -514,19 +565,21 @@ As a handler, instead of delegate you can use instance of class implementing int
 
 For OnClick it should be OnClickHandler:
 
-    // define sample class which implements OnClickHandler interface
-    class MyOnClickHandler : OnClickHandler {
-        // override OnClickHandler.onClick
-        override bool onClick(Widget source) {
-            // show content of editor
-            window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
-            return true;
-        }
+```d
+// define sample class which implements OnClickHandler interface
+class MyOnClickHandler : OnClickHandler {
+    // override OnClickHandler.onClick
+    override bool onClick(Widget source) {
+        // show content of editor
+        window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
+        return true;
     }
-    // create instance of click handler class
-    auto clickHandler = new MyOnClickHandler();
-    // assign Ok button onClick handler: 
-    btn1.onClickListener = clickHandler; // replace existing handlers with new one
+}
+// create instance of click handler class
+auto clickHandler = new MyOnClickHandler();
+// assign Ok button onClick handler: 
+btn1.onClickListener = clickHandler; // replace existing handlers with new one
+```
 
 Method will be found authomatically.
 
@@ -534,31 +587,37 @@ Assignment operator replaces already assigned handlers, if any.
 
 To append new handler to existing ones, use connect method (similar to Qt):
 
-    btn1.onClickListener.connect(clickHandler); // add one more handler
+```d
+btn1.onClickListener.connect(clickHandler); // add one more handler
+```
 
 To remove handler from signal, you can use remove method:
 
-    btn1.onClickListener.disconnect(clickHandler); // remove handler
+```d
+btn1.onClickListener.disconnect(clickHandler); // remove handler
+```
 
 As well, as an event handler delegate you can use method of any class, if it has proper type of argument list and result value.
 
-    // define some class with method having same arguments and result type as our signal
-    class MyOnClickHandler2 {
-        // method with proper signature, name may be arbitrary
-        bool onCancelButtonClick(Widget source) {
-            // close window
-            window.close();
-            return true;
-        }
+```d
+// define some class with method having same arguments and result type as our signal
+class MyOnClickHandler2 {
+    // method with proper signature, name may be arbitrary
+    bool onCancelButtonClick(Widget source) {
+        // close window
+        window.close();
+        return true;
     }
-    // create instance of click handler class
-    auto cancelClickHandler = new MyOnClickHandler2();
-    // assign Cancel button onClick handler (replacing existing handlers, if any)
-    btn2.onClickListener = &cancelClickHandler.onCancelButtonClick;
-    // append handler using connect method
-    //btn2.onClickListener.connect(&cancelClickHandler.onCancelButtonClick);
-    // remove handler using disconnect method
-    //btn2.onClickListener.disconnect(&cancelClickHandler.onCancelButtonClick);
+}
+// create instance of click handler class
+auto cancelClickHandler = new MyOnClickHandler2();
+// assign Cancel button onClick handler (replacing existing handlers, if any)
+btn2.onClickListener = &cancelClickHandler.onCancelButtonClick;
+// append handler using connect method
+//btn2.onClickListener.connect(&cancelClickHandler.onCancelButtonClick);
+// remove handler using disconnect method
+//btn2.onClickListener.disconnect(&cancelClickHandler.onCancelButtonClick);
+```
 
 Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl8)
 
@@ -588,27 +647,28 @@ You have to specify widget ids to use childById method.
 
 Example:
 
-    // create layout from DML
-    auto layout = parseML(q{
-        TableLayout {
-            colCount: 2
-            margins: 20; padding: 10
-            backgroundColor: "#FFFFE0"
-            TextWidget { text: "Label 1" }
-            EditLine { id: edParam1; text: "Some text for parameter 1" }
-            TextWidget { text: "Label 2" }
-            EditLine { id: edParam2; text: "Some text for parameter 2" }
-            TextWidget { text: "Label 3" }
-            ComboBox { id: cbOptions }
-            TextWidget { text: "Some buttons" }
-            HorizontalLayout {
-                Button { id: btnOk; text: "Ok" }
-                Button { id: btnCancel; text: "Cancel" }
-            }
+```d
+// create layout from DML
+auto layout = parseML(q{
+    TableLayout {
+        colCount: 2
+        margins: 20; padding: 10
+        backgroundColor: "#FFFFE0"
+        TextWidget { text: "Label 1" }
+        EditLine { id: edParam1; text: "Some text for parameter 1" }
+        TextWidget { text: "Label 2" }
+        EditLine { id: edParam2; text: "Some text for parameter 2" }
+        TextWidget { text: "Label 3" }
+        ComboBox { id: cbOptions }
+        TextWidget { text: "Some buttons" }
+        HorizontalLayout {
+            Button { id: btnOk; text: "Ok" }
+            Button { id: btnCancel; text: "Cancel" }
         }
-    });
-    // access individual widgets by id
-    layout.childById("btnOk").click = delegate(Widget src) {
-        showMessageBox("Editors content:"d, "Edit1: "d ~ layout.childById("edParam1").text);
-    };
-    
+    }
+});
+// access individual widgets by id
+layout.childById("btnOk").click = delegate(Widget src) {
+    showMessageBox("Editors content:"d, "Edit1: "d ~ layout.childById("edParam1").text);
+};
+```
