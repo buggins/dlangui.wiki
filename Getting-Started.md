@@ -516,13 +516,13 @@ tlayout.addChild(buttons);
 
 Note that we put EditLine and Button references to variables to provide access to them.
 
-Let's add onClick signal handlers for btn1 and btn2.
+Let's add **click** signal handlers for btn1 and btn2.
 
 On btn1 click let's show message box with text taken from editor.
 
 ```d
-// assign Ok button onClick handler: show content of editor
-btn1.onClickListener = delegate(Widget src) {
+// assign Ok button click signal handler: show content of editor
+btn1.click = delegate(Widget src) {
     window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
     return true;
 };
@@ -531,14 +531,14 @@ btn1.onClickListener = delegate(Widget src) {
 On btn2 click let's just close the window.
 
 ```d
-// assign Cancel button onClick handler
-btn2.onClickListener = delegate(Widget src) {
+// assign Cancel button click signal handler
+btn2.click = delegate(Widget src) {
     window.close();
     return true;
 };
 ```
 
-Widgets have onClickListener signal property. You need to assign delegate of proper type (for onClickListener - bool delegate with single Widget parameter, which holds reference of widget which is source of signal) or some class implementing interface of proper type (in case of onClickListener - OnClickHandler; corresponding method of this class will be called in this case). 
+Widgets have **click** signal property. You need to assign delegate of proper type (for **click** - bool delegate with single Widget parameter, which holds reference of widget which is source of signal) or some class implementing interface of proper type (in case of **click** - OnClickHandler; corresponding method of this class will be called in this case). 
 
 Handler of onClickListener signal should return true if signal is processed.
 
@@ -547,7 +547,7 @@ Assignment of handler to signal removes all previous assignments.
 Connect method or ~= operator will append new handler to list of existing handlers.
 
 ```d
-btn1.onClickListener.connect(delegate(Widget src) {
+btn1.click.connect(delegate(Widget src) {
     window.showMessageBox("Button btn1 pressed"d, "Editor content:"d ~ edit1.text);
     return true;
 });
@@ -563,7 +563,7 @@ Full project code for this example is available on [GitHub](https://github.com/b
 
 As a handler, instead of delegate you can use instance of class implementing interface used to define signal.
 
-For OnClick it should be OnClickHandler:
+For **click** it should be OnClickHandler:
 
 ```d
 // define sample class which implements OnClickHandler interface
@@ -578,23 +578,23 @@ class MyOnClickHandler : OnClickHandler {
 // create instance of click handler class
 auto clickHandler = new MyOnClickHandler();
 // assign Ok button onClick handler: 
-btn1.onClickListener = clickHandler; // replace existing handlers with new one
+btn1.click = clickHandler; // replace existing handlers with new one
 ```
 
-Method will be found authomatically.
+Method will be found automatically.
 
 Assignment operator replaces already assigned handlers, if any.
 
 To append new handler to existing ones, use connect method (similar to Qt):
 
 ```d
-btn1.onClickListener.connect(clickHandler); // add one more handler
+btn1.click.connect(clickHandler); // add one more handler
 ```
 
 To remove handler from signal, you can use remove method:
 
 ```d
-btn1.onClickListener.disconnect(clickHandler); // remove handler
+btn1.click.disconnect(clickHandler); // remove handler
 ```
 
 As well, as an event handler delegate you can use method of any class, if it has proper type of argument list and result value.
@@ -612,11 +612,11 @@ class MyOnClickHandler2 {
 // create instance of click handler class
 auto cancelClickHandler = new MyOnClickHandler2();
 // assign Cancel button onClick handler (replacing existing handlers, if any)
-btn2.onClickListener = &cancelClickHandler.onCancelButtonClick;
+btn2.click = &cancelClickHandler.onCancelButtonClick;
 // append handler using connect method
-//btn2.onClickListener.connect(&cancelClickHandler.onCancelButtonClick);
+//btn2.click.connect(&cancelClickHandler.onCancelButtonClick);
 // remove handler using disconnect method
-//btn2.onClickListener.disconnect(&cancelClickHandler.onCancelButtonClick);
+//btn2.click.disconnect(&cancelClickHandler.onCancelButtonClick);
 ```
 
 Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl8)
