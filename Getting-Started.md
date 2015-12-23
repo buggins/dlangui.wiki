@@ -540,7 +540,7 @@ btn2.click = delegate(Widget src) {
 
 Widgets have **click** signal property. You need to assign delegate of proper type (for **click** - bool delegate with single Widget parameter, which holds reference of widget which is source of signal) or some class implementing interface of proper type (in case of **click** - OnClickHandler; corresponding method of this class will be called in this case). 
 
-Handler of onClickListener signal should return true if signal is processed.
+Handler of **click** signal should return true if signal is processed.
 
 Assignment of handler to signal removes all previous assignments.
 
