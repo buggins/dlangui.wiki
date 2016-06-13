@@ -234,7 +234,7 @@ Widget class documentation can be found [here](http://buggins.github.io/dlangui/
 
 Controls classes documentation can be found [here](http://buggins.github.io/dlangui/ddox/dlangui/widgets/controls.html).
 
-You can find source code of this project on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl)
+You can find source code of this project on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworld)
 
 Widget classes have default constructor without parameters.
 
