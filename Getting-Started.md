@@ -324,7 +324,7 @@ vlayout.addChild(new CheckBox(null, "Check box text"d));
 vlayout.addChild(new ImageTextButton(null, "dialog-ok", "Check box text"d));
 ```
 
-Final [code](https://github.com/buggins/dlangui-examples/tree/master/helloworl2):
+Final [code](https://github.com/buggins/dlangui-examples/tree/master/helloworld2):
 
 ```d
 auto vlayout = new VerticalLayout();
@@ -351,7 +351,7 @@ You should see following:
 
 ![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot2.png)
 
-HorizontalLayout is similar to vertical one, but arranges children horizontally. [Code](https://github.com/buggins/dlangui-examples/tree/master/helloworl3):
+HorizontalLayout is similar to vertical one, but arranges children horizontally. [Code](https://github.com/buggins/dlangui-examples/tree/master/helloworld3):
 
 ```d
 auto hlayout = new HorizontalLayout();
@@ -376,7 +376,7 @@ Screenshot:
 
 Layouts may be nested - you can add layout as a child to another layout.
 
-E.g., let's [add](https://github.com/buggins/dlangui-examples/tree/master/helloworl4) several RadioButtons arranged using HorizontalLayout as child of VerticalLayout
+E.g., let's [add](https://github.com/buggins/dlangui-examples/tree/master/helloworld4) several RadioButtons arranged using HorizontalLayout as child of VerticalLayout
 
 ```d
 auto vlayout = new VerticalLayout();
@@ -416,7 +416,7 @@ Create TableLayout, set colCount property to 2 for arranging items into a table 
 
 New widget type here: ComboBox.
 
-To show nested layouts, [add](https://github.com/buggins/dlangui-examples/tree/master/helloworl5) HorizontalLayout with two buttons as last item of TableLayout.
+To show nested layouts, [add](https://github.com/buggins/dlangui-examples/tree/master/helloworld5) HorizontalLayout with two buttons as last item of TableLayout.
 
 ```d
 auto tlayout = new TableLayout();
@@ -455,7 +455,7 @@ DML stands for DlangUI Markup Language, and it's similar to QML used in QtQuick.
 
 Pass string with DML to parseML function to create layout according to your definition.
 
-To create layout similar to one in latest example, use following [code](https://github.com/buggins/dlangui-examples/tree/master/helloworl6):
+To create layout similar to one in latest example, use following [code](https://github.com/buggins/dlangui-examples/tree/master/helloworld6):
 
 ```d
 // create layout from DML
@@ -559,7 +559,7 @@ Build and run code. After Ok button press, you will see following:
 
 ![Screenshot](http://buggins.github.io/dlangui-examples/screenshots/helloworld/getting-started-screenshot7.png)
 
-Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl7)
+Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworld7)
 
 As a handler, instead of delegate you can use instance of class implementing interface used to define signal.
 
@@ -619,7 +619,7 @@ btn2.click = &cancelClickHandler.onCancelButtonClick;
 //btn2.click.disconnect(&cancelClickHandler.onCancelButtonClick);
 ```
 
-Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworl8)
+Full project code for this example is available on [GitHub](https://github.com/buggins/dlangui-examples/tree/master/helloworld8)
 
 Commonly used signals are:
 
