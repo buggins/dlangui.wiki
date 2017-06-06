@@ -75,6 +75,22 @@ Parent styles must be defined before child styles.
 | backgroundImageId | resource id | id drawable resource to draw as widget background (includes padding, excludes margins) | `backgroundImageId="button_bg_blue"` |
 | backgroundColor | color | color to draw as widget background (includes padding, excludes margins) | `backgroundColor="#FF00FF"` |
 | textColor | color | color to draw text in widget | `textColor="#FF00FF"` |
+| margins | dimensions | margins from widget box to parent box (widget background is excluded from margins) | `margins="10px,5pt,3,3"` |
+| padding | dimensions | padding widget box to content (widget background will include padding) | `padding="3,4,1em,1.5em"` |
+| minWidth | dimension | minimal width of widget | `minWidth="300px"` |
+| maxWidth | dimension | maximal width of widget | `maxWidth="300pt"` |
+| minHeight | dimension | minimal height of widget | `minHeight="3em"` |
+| maxHeight | dimension | maximal height of widget | `maxHeight="100"` |
+| maxLines | integer | maximal number of text lines; applicable to some types of widgets | `maxLines="3"` |
+| fontFace | font face | list of font face to use for displaying text | `fontFace="Arial;DjVu Sans"` |
+| fontFamily | font family | list of font face to use for displaying text | `fontFamily="monospace"` |
+| fontSize | dimension | size of font for displaying text in widget | `fontSize="12pt"` |
+| fontWeight | font weight | weight of font | `fontWeight="bold"` |
+| layoutWidth | layout dimension | FILL_PARENT, WRAP_CONTENT or fixed dimension | `layoutWidth="fill"` |
+| layoutHeight | layout dimension | FILL_PARENT, WRAP_CONTENT or fixed dimension | `layoutHeight="wrap"` |
+| alpha | dimension | widget transparency (0==opaque, 100%==transparent) | `alpha="50%"` |
+| textFlags | text flags | text property flags - set of HotKeys,UnderlineHotKeys,UnderlineHotKeysWhenAltPressed,Underline | `textFlags="Underline"` |
+
 
 
 ### `style` child elements
