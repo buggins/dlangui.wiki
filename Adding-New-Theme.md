@@ -105,6 +105,7 @@ Example: "my_style1"
 Number with optional type suffix (similar to CSS)
 
 | sample value | description |
+| ------------ | ----------- |
 | 123px | 123 pixels |
 | 123 | integer 123 (usually same as px) |
 | 123pt | 12 points (scaled for different DPI) |
@@ -117,6 +118,23 @@ Comma separated list of 4 dimensions. E.g. "1,2,3,4"
 
 #### drawable resource id
 
+| sample value | description |
+| ------------ | ----------- |
+| button_background | Drawable resource id, e.g. may correspond to file "button_background.9.png" |
+| win_background.tiled | Drawable resource id, e.g. may correspond to file "win_background.png" which will be drawn TILED  |
+| #123 | solid color RGB value |
+| #112233 | solid color RRGGBB value |
+| @null | No drawable (transparent) |
+| {......} | Special inline drawable definition for Console mode |
+
+
+#### color
+
+| sample value | description |
+| ------------ | ----------- |
+| #123 | RGB value |
+| #112233 | RRGGBB value |
+| red | standard color name |
 
 
 ### `style` child elements
