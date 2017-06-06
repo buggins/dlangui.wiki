@@ -58,6 +58,30 @@ Unless dlangui library is built without EmbedStandardResources version defined, 
 
 You can check dlangui/views/res for list of standard resources.
 
+If you add resource with the same name as standard resource into your application, resource copy from application will be used.
+
+## Using resources in your application
+
+You can use drawables from resources by specifying their ID everywhere resource id is acceptable.
+
+For images, ID of resource is resource filename with stripped out extensions like .png, .jpeg and stripped out DPI prefixes like hdpi_ or ldpi_. As well, for nine-patch PNGs, .9.png is stripped, but it is handled as nine-patch drawable.
+
+E.g. you can use views/res/my_editbox_background.png and views/res/hdpi/hdpi_my_app_logo.jpg
+
+    editBox.backgroundDrawable = "my_editbox_background";
+    auto image = new ImageWidget(null, "my_app_logo");
+
+    // getting resource image DrawBuf reference from cache
+    DrawBufRef logo = imageCache.get("my_app_logo");
+    // loading tx_fabric.jpg drawable; apply tiling by adding of .tiled suffix
+    DrawableRef bg = drawableCache.get("tx_fabric.tiled");
+
+Useful functions to get arbitrary resource:
+
+    /// load resource bytes from embedded resource or file
+    immutable(ubyte[]) loadResourceBytes(string filename);
+
+
 ## Multiple screen DPI support for resources
 
 Directories mdpi, ldpi, hdpi, xhdpi are intended for holding copies of drawable resources for different screen DPIs, like in Android.
