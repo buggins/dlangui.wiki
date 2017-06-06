@@ -72,7 +72,7 @@ Parent styles must be defined before child styles.
 | ------ | ---------- | ------------- | --------- |
 | id     | id string  | unique id for style | `id="MY_STYLE"` |
 | parent | id string  | id of parent style to use as a fallback for properties not specified in current style | `parent="BUTTON"` |
-| backgroundImageId | resource id | id drawable resource to draw as widget background (includes padding, excludes margins) | `backgroundImageId="button_bg_blue"` |
+| backgroundImageId | drawable resource id | id drawable resource to draw as widget background (includes padding, excludes margins) | `backgroundImageId="button_bg_blue"` |
 | backgroundColor | color | color to draw as widget background (includes padding, excludes margins) | `backgroundColor="#FF00FF"` |
 | textColor | color | color to draw text in widget | `textColor="#FF00FF"` |
 | margins | dimensions | margins from widget box to parent box (widget background is excluded from margins) | `margins="10px,5pt,3,3"` |
@@ -89,7 +89,33 @@ Parent styles must be defined before child styles.
 | layoutWidth | layout dimension | FILL_PARENT, WRAP_CONTENT or fixed dimension | `layoutWidth="fill"` |
 | layoutHeight | layout dimension | FILL_PARENT, WRAP_CONTENT or fixed dimension | `layoutHeight="wrap"` |
 | alpha | dimension | widget transparency (0==opaque, 100%==transparent) | `alpha="50%"` |
-| textFlags | text flags | text property flags - set of HotKeys,UnderlineHotKeys,UnderlineHotKeysWhenAltPressed,Underline | `textFlags="Underline"` |
+| textFlags | text flags | text property flags - set of HotKeys, UnderlineHotKeys, UnderlineHotKeysWhenAltPressed, Underline | `textFlags="Underline"` |
+| focusRectColors | focus rect colors | defines focus rectangle properties | `focusRectColors="#000"` |
+
+### Style attribute types
+
+#### id string
+
+Unique id for style; string starting with a..z, may contain digits, hyphens and underscores.
+
+Example: "my_style1"
+
+#### dimension
+
+Number with optional type suffix (similar to CSS)
+
+| sample value | description |
+| 123px | 123 pixels |
+| 123 | integer 123 (usually same as px) |
+| 123pt | 12 points (scaled for different DPI) |
+| 1.5em | 1.5 of line height (scaled based on font size) |
+| 10% | 10 % of base dimension |
+
+#### dimensions
+
+Comma separated list of 4 dimensions. E.g. "1,2,3,4"
+
+#### drawable resource id
 
 
 
@@ -98,6 +124,7 @@ Parent styles must be defined before child styles.
 * `state` - override some properties for different states
 * `color` - define or override named color
 * `drawable` - define or override named drawable (e.g. image or color)
+* `length` - define or override named dimension value (custom numeric property)
 
 ## `state` element
 
@@ -111,4 +138,9 @@ As a child of `theme`, `style` or `state` elements, `color` element defines or o
 ## `drawable` element
 
 As a child of `theme`, `style` or `state` elements, `drawable` element defines or overrides custom named drawable resource.
+
+## `length` element
+
+As a child of `theme`, `style` or `state` elements, `length` element defines or overrides custom named numeric or dimension value.
+
 
