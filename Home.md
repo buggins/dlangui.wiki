@@ -23,9 +23,9 @@ Some screenshots: http://buggins.github.io/dlangui/screenshots.html
 
 ## Tutorials
 
-[Getting Started](Getting-Started)
-[Adding Resources](Adding-Resources)
-[Adding New Theme](Adding-New-Theme)
+* [Getting Started](Getting-Started)
+* [Adding Resources](Adding-Resources)
+* [Adding New Theme](Adding-New-Theme)
 
 
 Widgets
