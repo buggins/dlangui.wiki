@@ -26,6 +26,7 @@ Some screenshots: http://buggins.github.io/dlangui/screenshots.html
 * [Getting Started](Getting-Started)
 * [Adding Resources](Adding-Resources)
 * [Adding New Theme](Adding-New-Theme)
+* [Using DML to create layouts](Using-DML-to-create-layouts)
 
 
 Widgets
