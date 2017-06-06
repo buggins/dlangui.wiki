@@ -68,6 +68,15 @@ Parent styles must be defined before child styles.
 
 ### `style` attributes
 
+| *name* | *type*     | *description* | *example* |
+| ------ | ---------- | ------------- | --------- |
+| id     | id string  | unique id for style | `id="MY_STYLE"` |
+| parent | id string  | id of parent style to use as a fallback for properties not specified in current style | `parent="BUTTON"` |
+| backgroundImageId | resource id | id drawable resource to draw as widget background (includes padding, excludes margins) | `backgroundImageId="button_bg_blue"` |
+| backgroundColor | color | color to draw as widget background (includes padding, excludes margins) | `backgroundColor="#FF00FF"` |
+| textColor | color | color to draw text in widget | `textColor="#FF00FF"` |
+
+
 ### `style` child elements
 
 * `state` - override some properties for different states
