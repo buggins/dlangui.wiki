@@ -80,6 +80,8 @@ Useful functions to get arbitrary resource:
 
     /// load resource bytes from embedded resource or file
     immutable(ubyte[]) loadResourceBytes(string filename);
+    // load text resource
+    string loadTextResource(string resourceId);
 
 
 ## Multiple screen DPI support for resources
