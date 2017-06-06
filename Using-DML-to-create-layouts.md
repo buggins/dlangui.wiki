@@ -42,12 +42,21 @@ DML file: *Widget definition block* or *Widget definition block w/o type*
 
 *Widget definition block*:
 
-     *WidgetType* *{* *block content definitions* *}*
+     WidgetType   {     block content definitions    }
+
+*WidgetType*:
+
+     identifier
 
 *Widget definition block w/o type*:
 
-     *{* *block content definitions* *}*
+     {     block content definitions    }
 
+*block content definitions*:
+
+     empty
+     Widget definition block      block content definitions
+     Property definition          block content definitions
 
 
 Identifiers are case sensitive.
