@@ -21,8 +21,69 @@ Template for custom theme file - resource file theme_my_cool.xml:
     
     </theme>
 
+## <theme> element
+
 `<theme>` is a main element of theme file. It's main attributes: `id` is theme id, must correspond to resource file name. `parent` is optional attribute, referencing to parent theme. 
 If parent theme is specified, it will be loaded (included) before loading of this theme content. This behavior allows to override only a part of standard theme.
  
 More attributes may be specified in `<theme>` element, e.g. default font size and face.
+
+`<theme>` element may contain `<style>`, `<state>`, `<drawable>`, and `<color>` child elements.
+
+`theme` and `style` elements are similar. `theme` is just a special case of `style`.
+
+Difference:
+* Attribute values specified in theme are used as fallback values, if not specified in style.
+* `parent` attribute of `style` refers to base style, to use as fallback for attributes not specified in this element.
+* `parent` attribute of `theme` refers to parent theme resource, not to parent style.
+* `theme` may contain `style` elements, but `style` cannot contain nested `style` elements.
+
+Following section is applicable to `theme` element as well.
+
+## `style` element
+
+Style is a set of properties describing look&feel of widgets or widget parts.
+
+Sample style with id STATIC_TEXT which uses TEXT style as base, and changes margins, padding, alignment and text color.
+
+    <style id="STATIC_TEXT"
+        parent="TEXT"
+        margins="0,0,1,0"
+        padding="1,0,1,0"
+        align="Left|VCenter"
+        textColor="#FF0000"
+        >
+    </style>
+
+`id` mandatory attribute defines unique id of style. Used by application to assign this style to some widgets.
+
+    widget.styleId = "STATIC_TEXT";
+
+`parent` attribute refers to parent style id. Parent style is used for getting properties which are not specified in this style.
+
+Parent styles must be defined before child styles.
+
+`theme` acts as a parent for all styles which don't have `parent` attribute specified.
+
+
+### `style` attributes
+
+### `style` child elements
+
+* `state` - override some properties for different states
+* `color` - define or override named color
+* `drawable` - define or override named drawable (e.g. image or color)
+
+## `state` element
+
+`State` element redefines part of parent style properties for particular combination of widget state flags.
+
+## `color` element
+
+As a child of `theme`, `style` or `state` elements, `color` element defines or overrides custom named color value.
+
+
+## `drawable` element
+
+As a child of `theme`, `style` or `state` elements, `drawable` element defines or overrides custom named drawable resource.
 
