@@ -232,7 +232,6 @@ dub.json:
         "name": "themetest",
         "targetPath": "bin",
         "targetType": "executable",
-        "stringImportPaths": ["views", "views/res"],
         "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
         "dependencies": {
             "dlangui": {"path": "../../"}
@@ -255,7 +254,7 @@ app.d:
         //Platform.instance.uiTheme = "theme_default";
         // create window
         Log.d("Creating window");
-        Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);
+        Window window = Platform.instance.createWindow("DlangUI example - ThemeTest", null);
         Log.d("Window created");
         // create some widget to show in window
         window.mainWidget = parseML(q{
@@ -288,4 +287,26 @@ Updated directory structure - adding resources in views/ directory:
             resources.list
             res
                  theme_custom.xml
+
+Update dub.json, add stringImportPaths section.
+
+dub.json:
+
+    {
+        "name": "themetest",
+        "targetPath": "bin",
+        "targetType": "executable",
+        "stringImportPaths": ["views", "views/res"],
+        "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
+        "dependencies": {
+            "dlangui": {"path": "../../"}
+        }
+    }
+
+views/resources.list:
+
+    res/theme_custom1.xml
+
+
+views/res/theme_custom.xml:
 
