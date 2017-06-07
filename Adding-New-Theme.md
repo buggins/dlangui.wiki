@@ -2,7 +2,7 @@
 
 Read following tutorials before this one:
 
-* [Adding Resources](Adding-Resources)
+* [Adding Resources](Adding-Resources) - how to add resource files
 
 ## Theme file
 
@@ -74,6 +74,7 @@ Parent styles must be defined before child styles.
 | parent | id string  | id of parent style to use as a fallback for properties not specified in current style | `parent="BUTTON"` |
 | backgroundImageId | drawable resource id | id drawable resource to draw as widget background (includes padding, excludes margins) | `backgroundImageId="button_bg_blue"` |
 | backgroundColor | color | color to draw as widget background (includes padding, excludes margins) | `backgroundColor="#FF00FF"` |
+| align | alignment | List of alignment flags (combined with \|): Left, Right, Top, Bottom, HCenter, VCenter, Center, TopLeft | `align="Center"` |
 | textColor | color | color to draw text in widget | `textColor="#FF00FF"` |
 | margins | dimensions | margins from widget box to parent box (widget background is excluded from margins) | `margins="10px,5pt,3,3"` |
 | padding | dimensions | padding widget box to content (widget background will include padding) | `padding="3,4,1em,1.5em"` |
@@ -83,9 +84,9 @@ Parent styles must be defined before child styles.
 | maxHeight | dimension | maximal height of widget | `maxHeight="100"` |
 | maxLines | integer | maximal number of text lines; applicable to some types of widgets | `maxLines="3"` |
 | fontFace | font face | list of font face to use for displaying text | `fontFace="Arial;DjVu Sans"` |
-| fontFamily | font family | list of font face to use for displaying text | `fontFamily="monospace"` |
+| fontFamily | font family | font family to use for displaying text: SansSerif, Serif, Cursive, Fantasy, MonoSpace, Unspecified | `fontFamily="MonoSpace"` |
 | fontSize | dimension | size of font for displaying text in widget | `fontSize="12pt"` |
-| fontWeight | font weight | weight of font | `fontWeight="bold"` |
+| fontWeight | font weight | weight of font - either "bold" or "normal" | `fontWeight="bold"` |
 | layoutWidth | layout dimension | FILL_PARENT, WRAP_CONTENT or fixed dimension | `layoutWidth="fill"` |
 | layoutHeight | layout dimension | FILL_PARENT, WRAP_CONTENT or fixed dimension | `layoutHeight="wrap"` |
 | alpha | dimension | widget transparency (0==opaque, 100%==transparent) | `alpha="50%"` |
@@ -146,19 +147,55 @@ Comma separated list of 4 dimensions. E.g. "1,2,3,4"
 
 ## `state` element
 
-`State` element redefines part of parent style properties for particular combination of widget state flags.
+`state` element redefines part of parent style properties for particular combination of widget state flags.
+
+State element is similar to usual style element, but instead of id and parent attributes it has a set of state selection attributes. These attributes are boolean - can be either "true" or "false".
+
+When widget is looking for state aware properties, it tries to find matching state in current style, and uses property value from it. If property is not overridden in state, or no matching state is found, property value from `style` element or its parent will be used.
+
+State selectors work like in Android. State attributes may be prefixed with "android:".
+
+State selection attributes correspond to `State` enum flags.
+
+| attribute name | description |
+| ------------ | ----------- |
+| state_pressed | widget is pressed |
+| state_focused | widget is focused |
+| state_default | widget is default control (e.g. default button) |
+| state_hovered | mouse is over widget |
+| state_selected | widget is selected (e.g. item in list) |
+| state_checkable | widget check state can be changed |
+| state_checked | widget is checked (e.g. checkbox button or menu item) |
+| state_enabled | widget is enabled (can be focused, changed, pressed, selected, etc...) |
+| state_activated |  |
+| state_window_focused | focused widget is in the same widget group as this widget (or in the same window) |
+
+
 
 ## `color` element
 
 As a child of `theme`, `style` or `state` elements, `color` element defines or overrides custom named color value.
 
+Samples of using custom colors in code.
+
+    // use global color from current theme
+    _window.backgroundColor = currentTheme.customColor("dialog_background");
+    // use custom color from widget style
+    _selectionColorFocused = style.customColor("editor_selection_focused");
 
 ## `drawable` element
 
 As a child of `theme`, `style` or `state` elements, `drawable` element defines or overrides custom named drawable resource.
 
+Sample of getting custom drawable from current style in code:
+
+    DrawableRef gaugeDrawable = style.customDrawable("progress_bar_gauge");
+
+
 ## `length` element
 
 As a child of `theme`, `style` or `state` elements, `length` element defines or overrides custom named numeric or dimension value.
 
+Sample of using custom length:
 
+    _buttonOverlap = currentTheme.get(tabButtonStyle).customLength("overlap", 0);
