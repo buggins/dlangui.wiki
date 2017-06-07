@@ -206,4 +206,4 @@ As a child of `theme`, `style` or `state` elements, `length` element defines or 
 
 Sample of using custom length:
 
-    _buttonOverlap = currentTheme.get(tabButtonStyle).customLength("overlap", 0);
+    _buttonOverlap = edit.customLength("overlap", 0);
