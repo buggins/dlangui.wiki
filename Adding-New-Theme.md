@@ -207,3 +207,85 @@ As a child of `theme`, `style` or `state` elements, `length` element defines or 
 Sample of using custom length:
 
     _buttonOverlap = edit.customLength("overlap", 0);
+
+# Adding simple custom theme
+
+Let's create app with custom theme - changed buttons look & feel.
+
+## Sample app w/o custom theme
+
+Simple DLangUI project directory structure:
+
+    themetest
+        dub.json
+        src
+            app.d
+            win_app.def
+        views
+            resources.list
+            res
+                 theme_custom.xml
+
+dub.json:
+
+    {
+        "name": "themetest",
+        "targetPath": "bin",
+        "targetType": "executable",
+        "stringImportPaths": ["views", "views/res"],
+        "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
+        "dependencies": {
+            "dlangui": {"path": "../../"}
+        }
+    }
+
+win_app.def:
+
+    EXETYPE NT
+    SUBSYSTEM WINDOWS
+
+app.d:
+
+    module app;
+    import dlangui;
+    mixin APP_ENTRY_POINT;
+    /// entry point for dlangui based application
+    extern (C) int UIAppMain(string[] args) {
+        // load theme from file "theme_default.xml"
+        //Platform.instance.uiTheme = "theme_default";
+        // create window
+        Log.d("Creating window");
+        Window window = Platform.instance.createWindow("DlangUI example - HelloWorld", null);
+        Log.d("Window created");
+        // create some widget to show in window
+        window.mainWidget = parseML(q{
+            VerticalLayout {
+                margins: 10pt
+                padding: 10pt
+                layoutWidth: fill
+                // red bold text with size = 150% of base style size and font face Arial
+                TextWidget { text: "Theme test for DlangUI" }
+                Button { text: "Sample button" }
+            }
+        });
+        // show window
+        window.show();
+        // run message loop
+        return Platform.instance.enterMessageLoop();
+    }
+
+
+## Adding custom theme
+                
+Updated directory structure - adding resources in views/ directory:
+
+    themetest
+        dub.json
+        src
+            app.d
+            win_app.def
+        views
+            resources.list
+            res
+                 theme_custom.xml
+
