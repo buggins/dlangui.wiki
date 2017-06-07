@@ -119,12 +119,16 @@ Comma separated list of 4 dimensions. E.g. "1,2,3,4"
 
 #### drawable resource id
 
+(1, 2, 3, 4 mean any hex digit)
+
 | sample value | description |
 | ------------ | ----------- |
 | button_background | Drawable resource id, e.g. may correspond to file "button_background.9.png" |
 | win_background.tiled | Drawable resource id, e.g. may correspond to file "win_background.png" which will be drawn TILED  |
 | #123 | solid color RGB value |
+| #1234 | solid color ARGB value |
 | #112233 | solid color RRGGBB value |
+| #11223344 | solid color AARRGGBB value |
 | @null | No drawable (transparent) |
 | {......} | Special inline drawable definition for Console mode |
 
@@ -134,8 +138,12 @@ Comma separated list of 4 dimensions. E.g. "1,2,3,4"
 | sample value | description |
 | ------------ | ----------- |
 | #123 | RGB value |
+| #1234 | ARGB value |
 | #112233 | RRGGBB value |
-| red | standard color name |
+| #11223344 | AARRGGBB value |
+| @null | transparent color |
+| transparent | transparent color |
+| red | standard color name: red, green, blue, white, black, gray, lightgray, silver |
 
 
 ### `style` child elements
