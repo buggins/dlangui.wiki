@@ -250,8 +250,6 @@ app.d:
     mixin APP_ENTRY_POINT;
     /// entry point for dlangui based application
     extern (C) int UIAppMain(string[] args) {
-        // load theme from file "theme_default.xml"
-        //Platform.instance.uiTheme = "theme_default";
         // create window
         Log.d("Creating window");
         Window window = Platform.instance.createWindow("DlangUI example - ThemeTest", null);
@@ -264,7 +262,8 @@ app.d:
                 layoutWidth: fill
                 // red bold text with size = 150% of base style size and font face Arial
                 TextWidget { text: "Theme test for DlangUI" }
-                Button { text: "Sample button" }
+                Button { text: "Sample button (enabled)" }
+                Button { text: "Sample button (disabled)"; enabled: false }
             }
         });
         // show window
@@ -305,8 +304,29 @@ dub.json:
 
 views/resources.list:
 
-    res/theme_custom1.xml
+    res/theme_custom.xml
 
+Put empty theme stub to theme_custom.xml
 
 views/res/theme_custom.xml:
 
+    <?xml version="1.0" encoding="utf-8"?>
+    <theme 
+        id="theme_custom" 
+        parent="theme_default"
+        >
+    </theme>
+
+In app.d, you need to set current theme to `theme_custom` and register custom application resources.
+
+app.d:
+
+    ...
+    /// entry point for dlangui based application
+    extern (C) int UIAppMain(string[] args) {
+        // embed and register app resources listed in file views/resources.list
+        embeddedResourceList.addResources(embedResourcesFromList!("resources.list")());
+        // load theme from file "theme_custom.xml"
+        Platform.instance.uiTheme = "theme_custom";
+        // create window
+        ...
