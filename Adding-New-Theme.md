@@ -234,7 +234,7 @@ dub.json:
         "targetType": "executable",
         "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
         "dependencies": {
-            "dlangui": {"path": "../../"}
+	        "dlangui": "~master"
         }
     }
 
@@ -260,8 +260,9 @@ app.d:
                 layoutWidth: fill
                 // red bold text with size = 150% of base style size and font face Arial
                 TextWidget { text: "Theme test for DlangUI" }
-                Button { text: "Sample button (enabled)" }
-                Button { text: "Sample button (disabled)"; enabled: false }
+                Button { text: "Sample button 1 (enabled)" }
+                Button { text: "Sample button 2 (enabled)" }
+                Button { text: "Sample button 3 (disabled)"; enabled: false }
             }
         });
         // show window
@@ -296,7 +297,7 @@ dub.json:
         "stringImportPaths": ["views", "views/res"],
         "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
         "dependencies": {
-            "dlangui": {"path": "../../"}
+	        "dlangui": "~master"
         }
     }
 
@@ -381,4 +382,22 @@ Updated theme_custom.xml:
             <state state_focused="false" state_hovered="true" textColor="#FF8000"/>
         </style>
     </theme>
+
+## New style
+
+You can create new style instead of overriding existing.
+
+        ...
+        <style id="CUSTOM_BUTTON"
+        ...
+
+And set this style ID to widgets in app.d (DML):
+
+        Button { text: "Sample button 1 (enabled)"; styleId: CUSTOM_BUTTON }
+        Button { text: "Sample button 2 (enabled)"; styleId: CUSTOM_BUTTON }
+        Button { text: "Sample button 3 (disabled)"; enabled: false; styleId: CUSTOM_BUTTON }
+
+In code, style may be as well assigned using widget styleId property:
+
+       myButton.styleId = "CUSTOM_BUTTON";
 
