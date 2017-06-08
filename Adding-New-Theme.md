@@ -251,9 +251,7 @@ app.d:
     /// entry point for dlangui based application
     extern (C) int UIAppMain(string[] args) {
         // create window
-        Log.d("Creating window");
         Window window = Platform.instance.createWindow("DlangUI example - ThemeTest", null);
-        Log.d("Window created");
         // create some widget to show in window
         window.mainWidget = parseML(q{
             VerticalLayout {
@@ -273,7 +271,7 @@ app.d:
     }
 
 
-## Adding custom theme
+## Adding custom theme - stub
                 
 Updated directory structure - adding resources in views/ directory:
 
@@ -308,6 +306,8 @@ views/resources.list:
 
 Put empty theme stub to theme_custom.xml
 
+Our new theme will have resource id `theme_custom` and will be based on default theme `theme_default`
+
 views/res/theme_custom.xml:
 
     <?xml version="1.0" encoding="utf-8"?>
@@ -330,3 +330,32 @@ app.d:
         Platform.instance.uiTheme = "theme_custom";
         // create window
         ...
+
+## Redefine BUTTON style in custom theme
+
+Let's redefine style of standard buttons. It will be applied to all widgets which are using `BUTTON` style.
+
+Add new `style` element inside of `theme` element.
+
+Let's describe simple button style with solid color background.
+
+Properties of widget which we will set:
+
+* id="BUTTON" -- ID of our style; this style exists in parent theme, so it will be redefined (modified)
+* align="Center" -- Align button text at center of button
+* margins="5pt,5pt,5pt,5pt" -- big margins (space between widget background and other controls)
+* padding="5pt,5pt,5pt,5pt" -- big padding (space between widget content and background rect bounds)
+* fontSize="200%" -- font size is twice bigger than standard
+* fontWeight="bold" -- bold
+* backgroundColor="#8080FF" -- light blue background by default
+
+If we need to change some properties depending on widget state, we can use `state` child elements. Alternative solution - if only background has to be changed - use `state drawable` as widget background.
+
+We will set different properties for states
+
+* disabled button -- change text color to half transparent black
+* enabled pressed button -- change background color
+* enabled focused hovered button  -- change background color and text color
+* enabled focused -- change background color
+* enabled hovered button -- change text color
+
