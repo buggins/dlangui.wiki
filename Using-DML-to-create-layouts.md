@@ -36,28 +36,51 @@ To apply DML to existing widget, use "{ ... }":
 
 DML syntax is similar to JSON or QML.
 
+Comments:
+
+    // one line comment till end of line
+    /* Multiline comment
+       may span several lines */
+
+Identifiers must start with alpha or underscore, may content alpha, digits, and underscores (case sensitive):
+
+    SomeIdent
+    MY_IDENT
+    _ident123
+
 Blocks are delimited with `{}`
 
-DML file: *Widget definition block* or *Widget definition block w/o type*
+`DMLFile`: 
+* `WidgetDefinitionBlock`
+* `WidgetDefinitionBlockNoType`
 
-*Widget definition block*:
+`WidgetDefinitionBlock`
 
-     WidgetType   {     block content definitions    }
+* `WidgetType` *{* `BlockContent` *}*
 
-*WidgetType*:
+`WidgetDefinitionBlockNoType`
 
-     identifier
+* *{* `BlockContent` *}*
 
-*Widget definition block w/o type*:
+`WidgetType`:
 
-     {     block content definitions    }
+* `Identifier`
 
-*block content definitions*:
+`BlockContent`:
 
-     empty
-     Widget definition block      block content definitions
-     Property definition          block content definitions
+* *empty*
+* `WidgetDefinitionBlock` `BlockContent`
+* `PropertyDefinitions` `BlockContent`
 
+`PropertyDefinitions`:
+
+* `PropertyDefinition`
+* `PropertyDefinition` *;* `PropertyDefinitions`
+* `PropertyDefinitions` *newline* `PropertyDefinitions`
+
+`PropertyDefinition`:
+
+* `Identifier` *:* `PropertyValue`
 
 Identifiers are case sensitive.
 
@@ -71,6 +94,8 @@ TBD
 | ---- | ------ | ----------- |
 | Widget | dlangui.widgets.widget | base widget class (cannot contain children) |
 | TextWidget | dlangui.widgets.controls | static text |
+
+...
 
 TBD
 
