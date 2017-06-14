@@ -119,12 +119,24 @@ TBD
 | HSpacer | dlangui.widgets.controls | horizontal spacer -- fills horizontal space in layouts |
 | VSpacer | dlangui.widgets.controls | vertical spacer -- fills vertical space in layouts |
 | CanvasWidget | dlangui.widgets.controls | canvas for custom drawing |
-...
+| VerticalLayout | dlangui.widgets.layouts | lays out children vertically |
+| HorizontalLayout | dlangui.widgets.layouts | lays out children horizontally |
+| TableLayout | dlangui.widgets.layouts | lays out children as a table (don't forget to specify `colCount` property) |
+| FrameLayout | dlangui.widgets.layouts | lays out children to show one at a time (others stay invisible) |
+| ListWidget | dlangui.widgets.lists | scrollable list of widgets (like in android) |
+| StringListWidget | dlangui.widgets.lists | scrollable list of string items |
+| EditLine | dlangui.widgets.editors | single line text edit widget |
+| EditBox | dlangui.widgets.editors | multiline text edit widget |
+| LogWidget | dlangui.widgets.editors | readonly multiline text edit widget suitable for logging |
+| ComboBox | dlangui.widgets.combobox | combo box control |
+| StringGridWidget | dlangui.widgets.grid | grid (like a spreadsheet) with string items |
+| ProgressBarWidget | dlangui.widgets.progressbar | progress bar |
+| GroupBox | dlangui.widgets.groupbox | group box |
+| MainMenu | dlangui.widgets.menu | main menu widget |
+| TreeWidget | dlangui.widgets.tree | tree widget |
 
-TBD
 
 ## Standard widget properties
-
 
 | *name* | *type*     | *description* | *example* |
 | ------ | ---------- | ------------- | --------- |
@@ -150,9 +162,52 @@ TBD
 | alpha | dimension | widget transparency (0==opaque, 100%==transparent) | `alpha: 50%` |
 | textFlags | text flags | text property flags - set of HotKeys, UnderlineHotKeys, UnderlineHotKeysWhenAltPressed, Underline | `textFlags: Underline` |
 
+## Additional properties for some standard widgets
+
+| *name* | *widget type* | *type*     | *description* | *example* |
+| ------ | ------------- |  ---------- | ------------- | --------- |
+| colCount | StringGrid | integer  | number of columns | `colCount: 2` |
+| tabSize | EditLine, EditBox | integer  | number of spaces for tab character | `tabSize: 4` |
+| readOnly | EditLine, EditBox | bool | when true, text in editor cannot be modified, but you can use selection to copy part of text | `readOnly: true` |
+| useSpacesForTabs | EditLine, EditBox | bool | when true, insert spaces instead of TAB character on pressing of TAB key | `useSpacesForTabs: true` |
+| wantTabs | EditLine, EditBox | bool | when true, TAB key inserts tab character instead of moving focus to another widget | `wantTabs: true` |
+| replaceMode | EditLine, EditBox | bool | when true, new entered characters replace characters under cursor | `replaceMode: true` |
+| showTabPositionMarks | EditBox | bool | when true, vertical lines for tab positions are show for left whitespace | `showTabPositionMarks: true` |
+| copyCurrentLineWhenNoSelection | EditBox | bool | when true, and there is no selection, COPY action copies fill current line instead of empty string | `copyCurrentLineWhenNoSelection: true` |
+| showIcons | EditBox | bool | when true, show icons (e.g. for bookmarked line, error or breakpoint) in text editor | `showIcons: true` |
+| showFolding | EditBox | bool | when true, show icons (e.g. for bookmarked line, error or breakpoint) in source text editor | `showFolding: true` |
+| showModificationMarks | EditBox | bool | when true, TAB key inserts tab character instead of moving focus to another widget | `showModificationMarks: true` |
+| showLineNumbers | EditBox | bool | when true, show line numbers on left panel | `showLineNumbers: true` |
+
 # Registering widgets for using in DML
 
-TBD
+Standard widgets are registered in registerStandardWidgets() function of `startup.d` module.
+
+    mixin(registerWidgets!(FileNameEditLine, DirEditLine, //dlangui.dialogs.filedlg
+                           ComboBox, ComboEdit, //dlangui.widgets.combobox
+                           Widget, TextWidget, MultilineTextWidget, Button, ImageWidget, ImageButton, ImageCheckButton, ImageTextButton, 
+                           SwitchButton, RadioButton, CheckBox, HSpacer, VSpacer, CanvasWidget, // dlangui.widgets.controls
+                           ScrollBar, SliderWidget, // dlangui.widgets.scrollbar
+                           EditLine, EditBox, LogWidget,//dlangui.widgets.editors
+                           GroupBox, // dlangui.widgets.groupbox
+                           ProgressBarWidget, // dlangui.widgets.progressbar
+                           StringGridWidget, //dlangui.widgets.grid
+                           VerticalLayout, HorizontalLayout, TableLayout, FrameLayout, // dlangui.widgets.layouts
+                           ListWidget, StringListWidget,//dlangui.widgets.lists
+                           MainMenu, //dlangui.widgets.menu
+                           TreeWidget, // dlangui.widgets.tree
+                           )("void registerWidgets"));
+    registerWidgets();
+
+You may write similar code to register your own widget.
+
+Widgets must be registered before their using in DML.
+
+Sample code to register widgets:
+
+    import dlangui.widgets.metadata;
+    mixin(registerWidgets!(MyCustomWidget1, MyCustomWidget2)());
+
 
 # Registering custom widget properties
 
@@ -160,4 +215,30 @@ Widgets inherit DML attributes of parent widget class.
 
 You may want to add custom attributes to your widget class.
 
-TBD
+Widget class defines property setter methods for different types. It has several `bool setXXXProperty(string name, T value)` methods - one method per type. Property setter returns false if property name is unknown.
+
+    /// set string property value, for ML loaders
+    bool setStringProperty(string name, string value);
+    /// set string property value, for ML loaders
+    bool setDstringProperty(string name, dstring value);
+    /// set string property value, for ML loaders
+    bool setUistringProperty(string name, UIString value);
+    /// StringListValue list values
+    bool setStringListValueListProperty(string propName, StringListValue[] values);
+    /// UIString list values
+    bool setUIStringListProperty(string propName, UIString[] values);
+    /// set string property value, for ML loaders
+    bool setBoolProperty(string name, bool value);
+    /// set double property value, for ML loaders
+    bool setDoubleProperty(string name, double value);
+    /// set int property value, for ML loaders
+    bool setIntProperty(string name, int value);
+    /// set Rect property value, for ML loaders
+    bool setRectProperty(string name, Rect value);
+
+You may use mixin for simple generation of setXXXProperty method:
+
+    /// set int property value, for ML loaders
+    mixin(generatePropertySettersMethodOverride("setIntProperty", "int",
+          "headerCols", "headerRows", "fixedCols", "fixedRows", "cols", "rows", "defColumnWidth", "defRowHeight"));
+
