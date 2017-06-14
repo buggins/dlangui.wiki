@@ -168,7 +168,7 @@ TBD
 | ------ | ------------- |  ---------- | ------------- | --------- |
 | colCount | StringGrid | integer  | number of columns | `colCount: 2` |
 | tabSize | EditLine, EditBox | integer  | number of spaces for tab character | `tabSize: 4` |
-| readOnly | EditLine, EditBox | bool | when true, text in editor cannot be modified, but you can use selection to copy part of text | `readOnly: true` |
+| readOnly | EditLine, EditBox, ComboBox | bool | when true, text in editor cannot be modified, but you can use selection to copy part of text | `readOnly: true` |
 | useSpacesForTabs | EditLine, EditBox | bool | when true, insert spaces instead of TAB character on pressing of TAB key | `useSpacesForTabs: true` |
 | wantTabs | EditLine, EditBox | bool | when true, TAB key inserts tab character instead of moving focus to another widget | `wantTabs: true` |
 | replaceMode | EditLine, EditBox | bool | when true, new entered characters replace characters under cursor | `replaceMode: true` |
@@ -178,6 +178,13 @@ TBD
 | showFolding | EditBox | bool | when true, show icons (e.g. for bookmarked line, error or breakpoint) in source text editor | `showFolding: true` |
 | showModificationMarks | EditBox | bool | when true, TAB key inserts tab character instead of moving focus to another widget | `showModificationMarks: true` |
 | showLineNumbers | EditBox | bool | when true, show line numbers on left panel | `showLineNumbers: true` |
+| items | StringListWidget, ComboBox | array of UIString | strings to show in list | `items: ["item1", "item2"]` |
+| orientation | ScrollBar | orientation | either Vertical or Horizontal | `orientation: Vertical` |
+| minValue | ScrollBar, ProgressBar | integer | minimal value for scroll bar position | `minValue: 0` |
+| maxValue | ScrollBar, ProgressBar | integer | max value for scroll bar position | `maxValue: 100` |
+| pageSize | ScrollBar | integer | visible part of minValue..maxValue range | `pageSize: 10` |
+| position | ScrollBar, ProgressBar | integer | current position | `position: 50` |
+
 
 # Registering widgets for using in DML
 
