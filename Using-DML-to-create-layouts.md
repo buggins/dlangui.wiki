@@ -48,6 +48,17 @@ Identifiers must start with alpha or underscore, may content alpha, digits, and 
     MY_IDENT
     _ident123
 
+Strings must be enclosed in `''` or `""` quotes. Quotes may be omitted if string itself forms valid `Identifier`. In this case value of string is just a name of identifier.
+
+    'Some string'  // string in single quotes
+    "Yet another string" // string in double quotes
+    SOME_IDENTIFIER // equivalent of "SOME_IDENTIFIER"
+
+For UIString values, identifier w/o quotes is identifier of translation string - will be replaced by value from translation resource. String in quotes is a raw string. 
+
+    FILE_OPEN // translation resource id; in res/i18n/en.ini there should be line like `FILE_OPEN=Open file...`
+    "Open file..." // raw string; will be displayed as is
+
 Blocks are delimited with `{}`
 
 `DMLFile`: 
@@ -82,6 +93,8 @@ Blocks are delimited with `{}`
 
 * `Identifier` *:* `PropertyValue`
 
+
+
 Identifiers are case sensitive.
 
 When identifier string is expected, and identifier starts with alpha, and contains only alphas, digits and underscores, quotation marks may be omitted.
@@ -101,7 +114,30 @@ TBD
 
 ## Standard widget properties
 
-TBD
+
+| *name* | *type*     | *description* | *example* |
+| ------ | ---------- | ------------- | --------- |
+| id     | id string  | id for widget | `id: BUTTON1` |
+| styleId | id string  | id of style to use for displaying widget | `styleId: BUTTON` |
+| backgroundImageId | drawable resource id | id drawable resource to draw as widget background (includes padding, excludes margins) | `backgroundImageId: button_bg_blue` |
+| backgroundColor | color | color to draw as widget background (includes padding, excludes margins) | `backgroundColor: "#FF00FF"` |
+| align | alignment | List of alignment flags (combined with \|): Left, Right, Top, Bottom, HCenter, VCenter, Center, TopLeft | `align: "Center"` |
+| textColor | color | color to draw text in widget | `textColor: "#FF00FF"` |
+| margins | dimensions | margins from widget box to parent box (widget background is excluded from margins) | `margins=[10px,5pt,3,3]` |
+| padding | dimensions | padding widget box to content (widget background will include padding) | `padding=[3,4,1em,1.5em]` |
+| minWidth | dimension | minimal width of widget | `minWidth: 300px` |
+| maxWidth | dimension | maximal width of widget | `maxWidth: 300pt` |
+| minHeight | dimension | minimal height of widget | `minHeight: 3em` |
+| maxHeight | dimension | maximal height of widget | `maxHeight: 100` |
+| maxLines | integer | maximal number of text lines; applicable to some types of widgets | `maxLines="3"` |
+| fontFace | font face | list of font face to use for displaying text | `fontFace: "Arial;DjVu Sans"` |
+| fontFamily | font family | font family to use for displaying text: SansSerif, Serif, Cursive, Fantasy, MonoSpace, Unspecified | `fontFamily: "MonoSpace"` |
+| fontSize | dimension | size of font for displaying text in widget | `fontSize: 12pt` |
+| fontWeight | font weight | weight of font - either "bold" or "normal" | `fontWeight: bold` |
+| layoutWidth | layout dimension | FILL_PARENT, WRAP_CONTENT or fixed dimension | `layoutWidth: fill` |
+| layoutHeight | layout dimension | FILL_PARENT, WRAP_CONTENT or fixed dimension | `layoutHeight: wrap` |
+| alpha | dimension | widget transparency (0==opaque, 100%==transparent) | `alpha: 50%` |
+| textFlags | text flags | text property flags - set of HotKeys, UnderlineHotKeys, UnderlineHotKeysWhenAltPressed, Underline | `textFlags: Underline` |
 
 # Registering widgets for using in DML
 
