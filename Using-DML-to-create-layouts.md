@@ -107,7 +107,18 @@ TBD
 | ---- | ------ | ----------- |
 | Widget | dlangui.widgets.widget | base widget class (cannot contain children) |
 | TextWidget | dlangui.widgets.controls | static text |
-
+| MultilineTextWidget | dlangui.widgets.controls | multiline static text |
+| Button | dlangui.widgets.controls | button with text |
+| ImageWidget | dlangui.widgets.controls | static image |
+| ImageButton | dlangui.widgets.controls | button with icon |
+| ImageCheckButton | dlangui.widgets.controls | checkbutton with icon |
+| ImageTextButton | dlangui.widgets.controls | button with icon and text |
+| RadioButton | dlangui.widgets.controls | radio button |
+| CheckBox | dlangui.widgets.controls | check box |
+| ScrollBar | dlangui.widgets.controls | scroll bar -- vertical or horizontal |
+| HSpacer | dlangui.widgets.controls | horizontal spacer -- fills horizontal space in layouts |
+| VSpacer | dlangui.widgets.controls | vertical spacer -- fills vertical space in layouts |
+| CanvasWidget | dlangui.widgets.controls | canvas for custom drawing |
 ...
 
 TBD
