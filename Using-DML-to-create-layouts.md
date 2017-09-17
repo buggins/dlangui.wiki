@@ -11,26 +11,26 @@ There is DMLEDIT example - dlangui/examples/dmledit - GUI for writing and testin
 DML may be used either to fill properties and populate children of existing widget, or to create new widget.
 
 To create widget, use "WidgetClassName { ... }":
-
-     // using DML to create new widget
-     VerticalLayout layout = parseML!VerticalLayout(q{ 
-         VerticalLayout { 
-             TextWidget { text: "line1" } 
-             TextWidget { text: "line2" } 
-         } 
-     });
-
+```D
+// using DML to create new widget
+VerticalLayout layout = parseML!VerticalLayout(q{ 
+    VerticalLayout { 
+        TextWidget { text: "line1" } 
+        TextWidget { text: "line2" } 
+    } 
+});
+```
 To apply DML to existing widget, use "{ ... }":
-
-     // using DML to fill content and set properties of specified widget
-     parseML(q{ 
-         { 
-             backgroundColor: "#FFFFFF"
-             TextWidget { text: "line1" } 
-             TextWidget { text: "line2" } 
-         } 
-     }, this);
-
+```D
+// using DML to fill content and set properties of specified widget
+parseML(q{ 
+     { 
+         backgroundColor: "#FFFFFF"
+         TextWidget { text: "line1" } 
+         TextWidget { text: "line2" } 
+     } 
+}, this);
+```
 
 # DML syntax
 
@@ -189,32 +189,32 @@ TBD
 # Registering widgets for using in DML
 
 Standard widgets are registered in registerStandardWidgets() function of `startup.d` module.
-
-    mixin(registerWidgets!(FileNameEditLine, DirEditLine, //dlangui.dialogs.filedlg
-                           ComboBox, ComboEdit, //dlangui.widgets.combobox
-                           Widget, TextWidget, MultilineTextWidget, Button, ImageWidget, ImageButton, ImageCheckButton, ImageTextButton, 
-                           SwitchButton, RadioButton, CheckBox, HSpacer, VSpacer, CanvasWidget, // dlangui.widgets.controls
-                           ScrollBar, SliderWidget, // dlangui.widgets.scrollbar
-                           EditLine, EditBox, LogWidget,//dlangui.widgets.editors
-                           GroupBox, // dlangui.widgets.groupbox
-                           ProgressBarWidget, // dlangui.widgets.progressbar
-                           StringGridWidget, //dlangui.widgets.grid
-                           VerticalLayout, HorizontalLayout, TableLayout, FrameLayout, // dlangui.widgets.layouts
-                           ListWidget, StringListWidget,//dlangui.widgets.lists
-                           MainMenu, //dlangui.widgets.menu
-                           TreeWidget, // dlangui.widgets.tree
-                           )("void registerWidgets"));
-    registerWidgets();
-
+```D
+mixin(registerWidgets!(FileNameEditLine, DirEditLine, //dlangui.dialogs.filedlg
+                       ComboBox, ComboEdit, //dlangui.widgets.combobox
+                       Widget, TextWidget, MultilineTextWidget, Button, ImageWidget, ImageButton, ImageCheckButton, ImageTextButton, 
+                       SwitchButton, RadioButton, CheckBox, HSpacer, VSpacer, CanvasWidget, // dlangui.widgets.controls
+                       ScrollBar, SliderWidget, // dlangui.widgets.scrollbar
+                       EditLine, EditBox, LogWidget,//dlangui.widgets.editors
+                       GroupBox, // dlangui.widgets.groupbox
+                       ProgressBarWidget, // dlangui.widgets.progressbar
+                       StringGridWidget, //dlangui.widgets.grid
+                       VerticalLayout, HorizontalLayout, TableLayout, FrameLayout, // dlangui.widgets.layouts
+                       ListWidget, StringListWidget,//dlangui.widgets.lists
+                       MainMenu, //dlangui.widgets.menu
+                       TreeWidget, // dlangui.widgets.tree
+                       )("void registerWidgets"));
+registerWidgets();
+```
 You may write similar code to register your own widget.
 
 Widgets must be registered before their using in DML.
 
 Sample code to register widgets:
-
-    import dlangui.widgets.metadata;
-    mixin(registerWidgets!(MyCustomWidget1, MyCustomWidget2)());
-
+```D
+import dlangui.widgets.metadata;
+mixin(registerWidgets!(MyCustomWidget1, MyCustomWidget2)());
+```
 
 # Registering custom widget properties
 
@@ -223,29 +223,29 @@ Widgets inherit DML attributes of parent widget class.
 You may want to add custom attributes to your widget class.
 
 Widget class defines property setter methods for different types. It has several `bool setXXXProperty(string name, T value)` methods - one method per type. Property setter returns false if property name is unknown.
-
-    /// set string property value, for ML loaders
-    bool setStringProperty(string name, string value);
-    /// set string property value, for ML loaders
-    bool setDstringProperty(string name, dstring value);
-    /// set string property value, for ML loaders
-    bool setUistringProperty(string name, UIString value);
-    /// StringListValue list values
-    bool setStringListValueListProperty(string propName, StringListValue[] values);
-    /// UIString list values
-    bool setUIStringListProperty(string propName, UIString[] values);
-    /// set string property value, for ML loaders
-    bool setBoolProperty(string name, bool value);
-    /// set double property value, for ML loaders
-    bool setDoubleProperty(string name, double value);
-    /// set int property value, for ML loaders
-    bool setIntProperty(string name, int value);
-    /// set Rect property value, for ML loaders
-    bool setRectProperty(string name, Rect value);
-
+```D
+/// set string property value, for ML loaders
+bool setStringProperty(string name, string value);
+/// set string property value, for ML loaders
+bool setDstringProperty(string name, dstring value);
+/// set string property value, for ML loaders
+bool setUistringProperty(string name, UIString value);
+/// StringListValue list values
+bool setStringListValueListProperty(string propName, StringListValue[] values);
+/// UIString list values
+bool setUIStringListProperty(string propName, UIString[] values);
+/// set string property value, for ML loaders
+bool setBoolProperty(string name, bool value);
+/// set double property value, for ML loaders
+bool setDoubleProperty(string name, double value);
+/// set int property value, for ML loaders
+bool setIntProperty(string name, int value);
+/// set Rect property value, for ML loaders
+bool setRectProperty(string name, Rect value);
+```
 You may use mixin for simple generation of setXXXProperty method:
-
-    /// set int property value, for ML loaders
-    mixin(generatePropertySettersMethodOverride("setIntProperty", "int",
-          "headerCols", "headerRows", "fixedCols", "fixedRows", "cols", "rows", "defColumnWidth", "defRowHeight"));
-
+```D
+/// set int property value, for ML loaders
+mixin(generatePropertySettersMethodOverride("setIntProperty", "int",
+      "headerCols", "headerRows", "fixedCols", "fixedRows", "cols", "rows", "defColumnWidth", "defRowHeight"));
+```
