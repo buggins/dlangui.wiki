@@ -193,7 +193,7 @@ Line started with `window.mainWidget =` assigns content widget for window. You m
 Most important part in our application is following line.
 
 ```d
-    window.mainWidget = (new Button()).text("Hello, world!"d).margins(Rect(20,20,20,20));
+window.mainWidget = (new Button()).text("Hello, world!"d).margins(Rect(20,20,20,20));
 ``` 
 
 We need to set `window.mainWidget` property to some widget we want to display inside of window.
