@@ -13,14 +13,14 @@ Theme ID is name of resource file w/o .xml suffix.
 It's a good practice to use `theme_` prefix in theme resource files.
 
 Template for custom theme file - resource file theme_my_cool.xml:
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<theme 
+     id="theme_my_cool"
+     parent="theme_default">
 
-    <?xml version="1.0" encoding="utf-8"?>
-    <theme 
-         id="theme_my_cool"
-         parent="theme_default">
-    
-    </theme>
-
+</theme>
+```
 ## <theme> element
 
 `<theme>` is a main element of theme file. It's main attributes: `id` is theme id, must correspond to resource file name. `parent` is optional attribute, referencing to parent theme. 
@@ -45,20 +45,20 @@ Following section is applicable to `theme` element as well.
 Style is a set of properties describing look&feel of widgets or widget parts.
 
 Sample style with id STATIC_TEXT which uses TEXT style as base, and changes margins, padding, alignment and text color.
-
-    <style id="STATIC_TEXT"
-        parent="TEXT"
-        margins="0,0,1,0"
-        padding="1,0,1,0"
-        align="Left|VCenter"
-        textColor="#FF0000"
-        >
-    </style>
-
+```XML
+<style id="STATIC_TEXT"
+    parent="TEXT"
+    margins="0,0,1,0"
+    padding="1,0,1,0"
+    align="Left|VCenter"
+    textColor="#FF0000"
+    >
+</style>
+```
 `id` mandatory attribute defines unique id of style. Used by application to assign this style to some widgets.
-
-    widget.styleId = "STATIC_TEXT";
-
+```D
+widget.styleId = "STATIC_TEXT";
+```
 `parent` attribute refers to parent style id. Parent style is used for getting properties which are not specified in this style.
 
 Parent styles must be defined before child styles.
@@ -185,29 +185,29 @@ State selection attributes correspond to `State` enum flags.
 As a child of `theme`, `style` or `state` elements, `color` element defines or overrides custom named color value.
 
 Samples of using custom colors in code.
-
-    // use global color from current theme
-    _window.backgroundColor = currentTheme.customColor("dialog_background");
-    // use custom color from widget style
-    _selectionColorFocused = style.customColor("editor_selection_focused");
-
+```D
+// use global color from current theme
+_window.backgroundColor = currentTheme.customColor("dialog_background");
+// use custom color from widget style
+_selectionColorFocused = style.customColor("editor_selection_focused");
+```
 ## `drawable` element
 
 As a child of `theme`, `style` or `state` elements, `drawable` element defines or overrides custom named drawable resource.
 
 Sample of getting custom drawable from current style in code:
-
-    DrawableRef gaugeDrawable = style.customDrawable("progress_bar_gauge");
-
+```D
+DrawableRef gaugeDrawable = style.customDrawable("progress_bar_gauge");
+```
 
 ## `length` element
 
 As a child of `theme`, `style` or `state` elements, `length` element defines or overrides custom named numeric or dimension value.
 
 Sample of using custom length:
-
-    _buttonOverlap = edit.customLength("overlap", 0);
-
+```D
+_buttonOverlap = edit.customLength("overlap", 0);
+```
 # Adding simple custom theme
 
 Let's create app with custom theme - changed buttons look & feel.
@@ -215,92 +215,92 @@ Let's create app with custom theme - changed buttons look & feel.
 ## Sample app w/o custom theme
 
 Simple DLangUI project directory structure:
-
-    themetest
-        dub.json
-        src
-            app.d
-            win_app.def
-        views
-            resources.list
-            res
-                 theme_custom.xml
-
+```
+themetest
+    dub.json
+    src
+        app.d
+        win_app.def
+    views
+        resources.list
+        res
+             theme_custom.xml
+```
 dub.json:
-
-    {
-        "name": "themetest",
-        "targetPath": "bin",
-        "targetType": "executable",
-        "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
-        "dependencies": {
-	        "dlangui": "~master"
-        }
+```JSON
+{
+    "name": "themetest",
+    "targetPath": "bin",
+    "targetType": "executable",
+    "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
+    "dependencies": {
+        "dlangui": "~master"
     }
-
+}
+```
 win_app.def:
-
-    EXETYPE NT
-    SUBSYSTEM WINDOWS
-
+```
+EXETYPE NT
+SUBSYSTEM WINDOWS
+```
 app.d:
-
-    module app;
-    import dlangui;
-    mixin APP_ENTRY_POINT;
-    /// entry point for dlangui based application
-    extern (C) int UIAppMain(string[] args) {
-        // create window
-        Window window = Platform.instance.createWindow("DlangUI example - ThemeTest", null);
-        // create some widget to show in window
-        window.mainWidget = parseML(q{
-            VerticalLayout {
-                margins: 10pt
-                padding: 10pt
-                layoutWidth: fill
-                // red bold text with size = 150% of base style size and font face Arial
-                TextWidget { text: "Theme test for DlangUI" }
-                Button { text: "Sample button 1 (enabled)" }
-                Button { text: "Sample button 2 (enabled)" }
-                Button { text: "Sample button 3 (disabled)"; enabled: false }
-            }
-        });
-        // show window
-        window.show();
-        // run message loop
-        return Platform.instance.enterMessageLoop();
-    }
-
+```D
+module app;
+import dlangui;
+mixin APP_ENTRY_POINT;
+/// entry point for dlangui based application
+extern (C) int UIAppMain(string[] args) {
+    // create window
+    Window window = Platform.instance.createWindow("DlangUI example - ThemeTest", null);
+    // create some widget to show in window
+    window.mainWidget = parseML(q{
+        VerticalLayout {
+            margins: 10pt
+            padding: 10pt
+            layoutWidth: fill
+            // red bold text with size = 150% of base style size and font face Arial
+            TextWidget { text: "Theme test for DlangUI" }
+            Button { text: "Sample button 1 (enabled)" }
+            Button { text: "Sample button 2 (enabled)" }
+            Button { text: "Sample button 3 (disabled)"; enabled: false }
+        }
+    });
+    // show window
+    window.show();
+    // run message loop
+    return Platform.instance.enterMessageLoop();
+}
+```
 
 ## Adding custom theme - stub
                 
 Updated directory structure - adding resources in views/ directory:
-
-    themetest
-        dub.json
-        src
-            app.d
-            win_app.def
-        views
-            resources.list
-            res
-                 theme_custom.xml
-
+```
+themetest
+    dub.json
+    src
+        app.d
+        win_app.def
+    views
+        resources.list
+        res
+             theme_custom.xml
+```
 Update dub.json, add stringImportPaths section.
 
 dub.json:
-
-    {
-        "name": "themetest",
-        "targetPath": "bin",
-        "targetType": "executable",
-        "stringImportPaths": ["views", "views/res"],
-        "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
-        "dependencies": {
-	        "dlangui": "~master"
-        }
+```JSON
+{
+    "name": "themetest",
+    "targetPath": "bin",
+    "targetType": "executable",
+    "stringImportPaths": ["views", "views/res"],
+    "sourceFiles-windows": ["$PACKAGE_DIR/src/win_app.def"],
+    "dependencies": {
+        "dlangui": "~master"
     }
-
+}
+```
 views/resources.list:
 
     res/theme_custom.xml
@@ -310,28 +310,28 @@ Put empty theme stub to theme_custom.xml
 Our new theme will have resource id `theme_custom` and will be based on default theme `theme_default`
 
 views/res/theme_custom.xml:
-
-    <?xml version="1.0" encoding="utf-8"?>
-    <theme 
-        id="theme_custom" 
-        parent="theme_default"
-        >
-    </theme>
-
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<theme 
+    id="theme_custom" 
+    parent="theme_default"
+    >
+</theme>
+```
 In app.d, you need to set current theme to `theme_custom` and register custom application resources.
 
 app.d:
-
+```D
+...
+/// entry point for dlangui based application
+extern (C) int UIAppMain(string[] args) {
+    // embed and register app resources listed in file views/resources.list
+    embeddedResourceList.addResources(embedResourcesFromList!("resources.list")());
+    // load theme from file "theme_custom.xml"
+    Platform.instance.uiTheme = "theme_custom";
+    // create window
     ...
-    /// entry point for dlangui based application
-    extern (C) int UIAppMain(string[] args) {
-        // embed and register app resources listed in file views/resources.list
-        embeddedResourceList.addResources(embedResourcesFromList!("resources.list")());
-        // load theme from file "theme_custom.xml"
-        Platform.instance.uiTheme = "theme_custom";
-        // create window
-        ...
-
+```
 ## Redefine BUTTON style in custom theme
 
 Let's redefine style of standard buttons. It will be applied to all widgets which are using `BUTTON` style.
@@ -361,43 +361,43 @@ We will set different properties for states
 * enabled hovered button -- change text color
 
 Updated theme_custom.xml:
-
-    <?xml version="1.0" encoding="utf-8"?>
-    <theme 
-        id="theme_custom" 
-        parent="theme_default"
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<theme 
+    id="theme_custom" 
+    parent="theme_default"
+    >
+    <style id="BUTTON"
+        align="Center"
+        margins="5pt,5pt,5pt,5pt"
+        padding="5pt,5pt,5pt,5pt"
+        fontSize="200%"
+        fontWeight="bold"
+        backgroundColor="#C0D8FF"
         >
-        <style id="BUTTON"
-            align="Center"
-            margins="5pt,5pt,5pt,5pt"
-            padding="5pt,5pt,5pt,5pt"
-            fontSize="200%"
-            fontWeight="bold"
-            backgroundColor="#C0D8FF"
-            >
-            <state state_enabled="false" textColor="#C0000000"/>
-            <state state_pressed="true" backgroundColor="#8080FF"/>
-            <state state_focused="true" state_hovered="true" backgroundColor="#C0E0FF" textColor="#FF8000"/>
-            <state state_focused="true" backgroundColor="#C0E0FF"/>
-            <state state_focused="false" state_hovered="true" textColor="#FF8000"/>
-        </style>
-    </theme>
-
+        <state state_enabled="false" textColor="#C0000000"/>
+        <state state_pressed="true" backgroundColor="#8080FF"/>
+        <state state_focused="true" state_hovered="true" backgroundColor="#C0E0FF" textColor="#FF8000"/>
+        <state state_focused="true" backgroundColor="#C0E0FF"/>
+        <state state_focused="false" state_hovered="true" textColor="#FF8000"/>
+    </style>
+</theme>
+```
 ## New style
 
 You can create new style instead of overriding existing.
-
-        ...
-        <style id="CUSTOM_BUTTON"
-        ...
-
+```XML
+...
+<style id="CUSTOM_BUTTON"
+...
+```
 And set this style ID to widgets in app.d (DML):
-
-        Button { text: "Sample button 1 (enabled)"; styleId: CUSTOM_BUTTON }
-        Button { text: "Sample button 2 (enabled)"; styleId: CUSTOM_BUTTON }
-        Button { text: "Sample button 3 (disabled)"; enabled: false; styleId: CUSTOM_BUTTON }
-
+```
+Button { text: "Sample button 1 (enabled)"; styleId: CUSTOM_BUTTON }
+Button { text: "Sample button 2 (enabled)"; styleId: CUSTOM_BUTTON }
+Button { text: "Sample button 3 (disabled)"; enabled: false; styleId: CUSTOM_BUTTON }
+```
 In code, style may be as well assigned using widget styleId property:
-
-       myButton.styleId = "CUSTOM_BUTTON";
-
+```D
+myButton.styleId = "CUSTOM_BUTTON";
+```
