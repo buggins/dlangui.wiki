@@ -669,6 +669,6 @@ auto layout = parseML(q{
 });
 // access individual widgets by id
 layout.childById("btnOk").click = delegate(Widget src) {
-    showMessageBox("Editors content:"d, "Edit1: "d ~ layout.childById("edParam1").text);
+    window.showMessageBox("Editors content:"d, "Edit1: "d ~ layout.childById("edParam1").text);
 };
 ```
