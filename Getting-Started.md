@@ -285,8 +285,8 @@ Layouts in DlangUI are similar to layouts in [Android](http://developer.android.
 
 Commonly used layouts:
 
-* VerticalLayout - arranges children horizontally
-* HorizontalLayout - arranges children vertically
+* VerticalLayout - arranges children vertically
+* HorizontalLayout - arranges children horizontally
 * TableLayout - arranges children in several columns
 
 E.g. we need Create layout as any other widget:
