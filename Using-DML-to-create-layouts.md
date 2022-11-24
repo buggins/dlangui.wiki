@@ -145,6 +145,7 @@ TBD
 | backgroundImageId | drawable resource id | id drawable resource to draw as widget background (includes padding, excludes margins) | `backgroundImageId: button_bg_blue` |
 | backgroundColor | color | color to draw as widget background (includes padding, excludes margins) | `backgroundColor: "#FF00FF"` |
 | alignment | alignment | List of alignment flags (combined with \|): Left, Right, Top, Bottom, HCenter, VCenter, Center, TopLeft | `alignment: Center` |
+| text | id string or string | Either the text fir the widget, either the text resource ID | `text: MY_TEXT` or `text: "My Text"` | 
 | textColor | color | color to draw text in widget | `textColor: "#FF00FF"` |
 | margins | dimensions | margins from widget box to parent box (widget background is excluded from margins) | `margins=[10px,5pt,3,3]` |
 | padding | dimensions | padding widget box to content (widget background will include padding) | `padding=[3,4,1em,1.5em]` |
