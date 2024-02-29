@@ -204,8 +204,8 @@ Hello World
 
 ```D
 // main.d
-import dlangui.all;
-mixin DLANGUI_ENTRY_POINT;
+import dlangui;
+mixin APP_ENTRY_POINT;
 
 /// entry point for dlangui based application
 extern (C) int UIAppMain(string[] args) {
