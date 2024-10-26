@@ -56,6 +56,7 @@ Currently implemented widgets:
 * TreeWidget - tree view
 * ComboBox - combo box with text items
 * FileDialog - file selection dialog
+* Popup - popup window
 
 Layouts
 -------
