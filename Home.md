@@ -55,6 +55,7 @@ Currently implemented widgets:
 * StringGrid - grid view with strings content
 * TreeWidget - tree view
 * ComboBox - combo box with text items
+* FileDialog - file selection dialog
 
 Layouts
 -------
