@@ -57,6 +57,8 @@ Currently implemented widgets:
 * ComboBox - combo box with text items
 * FileDialog - file selection dialog
 * Popup - popup window
+* MainMenu
+* PopupMenu
 
 Layouts
 -------
